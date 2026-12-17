@@ -3,8 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="application-name" content="A Basic Resume Builder">
+<meta name="author" content="Gokul K L">
+<meta name="copyright" content="© 2026 Gokul K L. All rights reserved. Personal, non-commercial use only.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src 'self' local:;">
-<title>ResumeLite</title>
+<title>A Basic Resume Builder</title>
 <style id="dynamic-print-style">
 @page {
   size: A4;
@@ -19,7 +22,8 @@
 </style>
 <style>
 /* ==========================================================================
-   RESUMELITE DESIGN SYSTEM — RESUME & CV BUILDER (100% STATIC OFFLINE)
+   A BASIC RESUME BUILDER DESIGN SYSTEM (100% STATIC OFFLINE)
+   Copyright © 2026 Gokul K L. All rights reserved. Personal, non-commercial use only.
    ========================================================================== */
 :root {
   --font-script: "New York", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
@@ -196,6 +200,15 @@ html[data-theme="dark"] .blob-footer-right { opacity: 0.20; }
   overflow: hidden;
 }
 
+.app-copyright-footer {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 5px 16px 8px;
+  flex-shrink: 0;
+  user-select: none;
+}
+
 .adw-headerbar {
   height: var(--header-h);
   min-height: var(--header-h);
@@ -219,7 +232,7 @@ html[data-theme="dark"] .blob-footer-right { opacity: 0.20; }
   font-family: var(--font-script);
   font-style: italic;
   font-weight: 400;
-  font-size: 24px;
+  font-size: 20px;
   line-height: 1;
   letter-spacing: -0.015em;
   color: var(--text-primary);
@@ -408,7 +421,7 @@ html[data-theme="dark"] .blob-footer-right { opacity: 0.20; }
   flex: 1;
   min-height: 0;
   overflow: hidden;
-  padding: 0 20px 18px;
+  padding: 0 20px 10px;
   gap: 16px;
 }
 
@@ -1235,7 +1248,7 @@ html[data-theme="dark"] .blob-footer-right { opacity: 0.20; }
 @media (max-width: 900px) {
   .adw-headerbar { flex-wrap: wrap; height: auto; padding: 12px 16px; }
   .calibration-bar { margin: 0 16px 10px; border-radius: var(--radius-lg); }
-  .workspace { padding: 0 16px 16px; }
+  .workspace { padding: 0 16px 10px; }
   .mobile-pane-bar { display: flex; }
   .editor-pane { width: 100%; max-width: none; min-width: 0; }
   .preview-pane { display: none; width: 100%; }
@@ -1268,7 +1281,8 @@ html[data-theme="dark"] .blob-footer-right { opacity: 0.20; }
   #ws-xray,
   #ws-print,
   .modal-backdrop,
-  .toast-banner { display: none !important; }
+  .toast-banner,
+  .app-copyright-footer { display: none !important; }
 
   body:not(.printing-cover-letter) #ws-cover { display: none !important; }
   body:not(.printing-cover-letter) #ws-editor { display: block !important; overflow: visible !important; padding: 0 !important; }
@@ -1323,7 +1337,7 @@ html[data-theme="dark"] .blob-footer-right { opacity: 0.20; }
 <div class="app-shell">
   <header class="adw-headerbar">
     <div class="hb-left">
-      <span class="brand-italic" title="Resume Lite">Resume Lite</span>
+      <span class="brand-italic" title="A Basic Resume Builder">A Basic Resume Builder</span>
       <span class="offline-badge">100% Offline &bull; CSP Locked</span>
     </div>
 
@@ -1595,6 +1609,10 @@ html[data-theme="dark"] .blob-footer-right { opacity: 0.20; }
       </div>
     </div>
   </main>
+
+  <footer class="app-copyright-footer">
+    &copy; 2026 Gokul K L. All rights reserved. Personal, non-commercial use only.
+  </footer>
 </div>
 
 <!-- Reset Confirmation Dialog -->

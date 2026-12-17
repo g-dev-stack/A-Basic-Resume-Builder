@@ -1,8 +1,8 @@
 <div align="center">
-<!-- Warm Minimalist Header matching Resume Lite UI -->
+<!-- Warm Minimalist Header matching A Basic Resume Builder UI -->
 <br>
 <h1>
-  <img src="./assets/logo-header.svg" alt="Resume Lite" height="64">
+  <img src="./assets/logo-header.svg" alt="A Basic Resume Builder" height="64">
 </h1>
 <p>
   <strong>Fast, private, ATS-safe resume, CV &amp; cover letter builder right in your browser, with no uploads, no accounts, no paywalls, and no ads.</strong>
@@ -14,9 +14,9 @@
   <img src="https://img.shields.io/badge/Single_HTML-Vector_PDF-eceae4?style=for-the-badge&labelColor=f5f4f0&color=4a4843" alt="Single HTML File">
 </p>
 <br>
-<!-- Primary Action Button matching Resume Lite's plum accent CTA -->
-<a href="./ResumeLite.html">
-  <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_Resume_Lite-9e6ca5?style=for-the-badge&logoColor=white" alt="Download Resume Lite" height="42">
+<!-- Primary Action Button matching A Basic Resume Builder's plum accent CTA -->
+<a href="./A_Basic_Resume_Builder.html">
+  <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_A_Basic_Resume_Builder-9e6ca5?style=for-the-badge&logoColor=white" alt="Download A Basic Resume Builder" height="42">
 </a>
 <p>
   <sub><em>(If clicking opens the code view on GitHub, click the <strong>Download raw file</strong> button on the right side to save it.)</em></sub>
@@ -31,7 +31,7 @@
 ### 1. Resume, CV &amp; Cover Letter Editor
 
 <p align="center">
-  <img src="./assets/image_1.png" alt="Resume Lite Editor and Live Preview Interface" width="100%">
+  <img src="./assets/image_1.png" alt="A Basic Resume Builder Editor and Live Preview Interface" width="100%">
 </p>
 
 * **True Multi-Page Live Preview:** Work directly on separate **A4** or **US Letter** paper sheets with real printable margins. **Keep sections whole** (on by default) automatically moves overflowing sections to the next page instead of awkwardly splitting them.
@@ -43,7 +43,7 @@
 ### 2. ATS X-Ray &amp; Keyword Match
 
 <p align="center">
-  <img src="./assets/image_2.png" alt="Resume Lite ATS X-Ray Interface" width="100%">
+  <img src="./assets/image_2.png" alt="A Basic Resume Builder ATS X-Ray Interface" width="100%">
 </p>
 
 * **Real-Time ATS Parse-Safety Audit:** Scores your resume out of 100 in real time, checking contact completeness, summary length, passive openers, quantifiable impact metrics, and page fit.
@@ -105,7 +105,7 @@ There is nothing to install and no sign-up required. Everything runs inside your
 
 **Copyright © 2026 Gokul K L. All Rights Reserved.**
 
-Resume Lite is **free for personal, non-commercial, offline use**. Commercial use, selling, rebranding, or re-launching it under another name or website is not permitted without written permission. See the [LICENSE](./LICENSE) file for full details.
+A Basic Resume Builder is **free for personal, non-commercial, offline use**. Commercial use, selling, rebranding, or re-launching it under another name or website is not permitted without written permission. See the [LICENSE](./LICENSE) file for full details.
 
 <div align="center">
   <br>
