@@ -1,0 +1,4284 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src 'self' local:;">
+<title>ResumeLite</title>
+<style id="dynamic-print-style">
+@page {
+  size: A4;
+  margin: 0;
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-center { content: none; }
+  @bottom-right { content: none; }
+}
+</style>
+<style>
+/* ==========================================================================
+   RESUMELITE DESIGN SYSTEM — RESUME & CV BUILDER (100% STATIC OFFLINE)
+   ========================================================================== */
+:root {
+  --font-script: "New York", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Liberation Serif", "Times New Roman", Times, serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --bg: #f3ede4;
+  --pearl: #ebe0e3;
+  --coral: #eb7b5c;
+  --crimson: #f03737;
+  --orchid: #bb8dc1;
+
+  --surface: rgba(250, 246, 240, 0.80);
+  --surface-hover: rgba(252, 249, 244, 0.95);
+  --surface-subtle: rgba(232, 223, 213, 0.72);
+  --control-bg: rgba(250, 246, 240, 0.72);
+  --control-hover: rgba(252, 249, 244, 0.94);
+  --switcher-active: rgba(252, 249, 244, 0.98);
+
+  --text-primary: #1f1c1a;
+  --text-secondary: #58514c;
+  --text-muted: #837a74;
+
+  --accent: #9e6ca5;
+  --accent-hover: #895790;
+  --accent-soft: rgba(158, 108, 165, 0.14);
+  --accent-text: #ffffff;
+
+  --success: #2b8a57;
+  --success-bg: rgba(43, 138, 87, 0.14);
+  --warning: #b87a00;
+  --warning-bg: rgba(217, 146, 0, 0.14);
+  --danger: #d92b2b;
+  --danger-bg: rgba(217, 43, 43, 0.13);
+
+  --border: rgba(31, 28, 26, 0.08);
+  --border-strong: rgba(31, 28, 26, 0.18);
+  --switch-off: rgba(31, 28, 26, 0.22);
+  --shadow-sm: 0 2px 10px rgba(31, 28, 26, 0.05);
+  --shadow-card: 0 2px 12px rgba(31, 28, 26, 0.045), 0 12px 32px -12px rgba(31, 28, 26, 0.085);
+  --shadow-hud: 0 12px 32px rgba(31, 28, 26, 0.14), 0 2px 8px rgba(31, 28, 26, 0.06);
+  --shadow-sheet: 0 14px 40px rgba(31, 28, 26, 0.16);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --header-h: 62px;
+  --toolbar-h: 48px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --sheet-pad-y: 14mm;
+  --sheet-pad-x: 15mm;
+}
+
+html[data-theme="dark"] {
+  --bg: #111013;
+  --surface: rgba(27, 25, 31, 0.80);
+  --surface-hover: rgba(36, 33, 42, 0.94);
+  --surface-subtle: rgba(236, 229, 235, 0.08);
+  --control-bg: rgba(255, 255, 255, 0.07);
+  --control-hover: rgba(255, 255, 255, 0.13);
+  --switcher-active: rgba(45, 42, 52, 0.98);
+
+  --text-primary: #f5f2f6;
+  --text-secondary: #b5aebc;
+  --text-muted: #827b8a;
+
+  --accent: #bb8dc1;
+  --accent-hover: #cda3d3;
+  --accent-soft: rgba(187, 141, 193, 0.18);
+  --accent-text: #141118;
+
+  --success: #4cc38a;
+  --success-bg: rgba(76, 195, 138, 0.16);
+  --warning: #f6d32d;
+  --warning-bg: rgba(246, 211, 45, 0.15);
+  --danger: #f46060;
+  --danger-bg: rgba(244, 96, 96, 0.18);
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --switch-off: rgba(255, 255, 255, 0.22);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.28), 0 12px 32px -12px rgba(0, 0, 0, 0.45);
+  --shadow-hud: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --shadow-sheet: 0 16px 46px rgba(0, 0, 0, 0.6);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-size: 13.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* Static Atmospheric Background (Zero continuous GPU/CPU animation) */
+.ambient-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+}
+.blob {
+  position: absolute; border-radius: 50%; filter: blur(84px); opacity: 0.78;
+}
+.blob-hero-orange {
+  width: 560px; height: 520px; top: -110px; right: 6%;
+  background: radial-gradient(circle, var(--coral) 0%, rgba(235, 123, 92, 0) 72%);
+}
+.blob-hero-red {
+  width: 460px; height: 460px; top: -130px; right: -6%;
+  background: radial-gradient(circle, var(--crimson) 0%, rgba(240, 55, 55, 0) 72%);
+  opacity: 0.56;
+}
+.blob-hero-orchid {
+  width: 540px; height: 480px; top: 30px; right: 14%;
+  background: radial-gradient(circle, var(--orchid) 0%, rgba(187, 141, 193, 0) 72%);
+  opacity: 0.62;
+}
+.blob-hero-pearl {
+  width: 680px; height: 420px; top: -60px; left: -8%;
+  background: radial-gradient(circle, var(--pearl) 0%, rgba(236, 229, 235, 0) 74%);
+  opacity: 0.9;
+}
+.blob-footer-left {
+  width: 520px; height: 360px; bottom: -160px; left: -4%;
+  background: radial-gradient(circle, var(--orchid) 0%, rgba(187, 141, 193, 0) 72%);
+  opacity: 0.46;
+}
+.blob-footer-right {
+  width: 540px; height: 360px; bottom: -170px; right: -2%;
+  background: radial-gradient(circle, var(--coral) 0%, rgba(235, 123, 92, 0) 72%);
+  opacity: 0.42;
+}
+html[data-theme="dark"] .blob-hero-orange { opacity: 0.30; }
+html[data-theme="dark"] .blob-hero-red { opacity: 0.22; }
+html[data-theme="dark"] .blob-hero-orchid { opacity: 0.32; }
+html[data-theme="dark"] .blob-hero-pearl { opacity: 0.08; }
+html[data-theme="dark"] .blob-footer-left { opacity: 0.24; }
+html[data-theme="dark"] .blob-footer-right { opacity: 0.20; }
+
+.grain-overlay {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   HEADERBAR & CALIBRATION STRIP
+   ========================================================================== */
+.app-shell {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.adw-headerbar {
+  height: var(--header-h);
+  min-height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  gap: 10px;
+  user-select: none;
+  z-index: 30;
+}
+
+.hb-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.brand-italic {
+  font-family: var(--font-script);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  white-space: nowrap;
+  padding-right: 4px;
+}
+
+.offline-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--success-bg);
+  color: var(--success);
+  white-space: nowrap;
+}
+
+.adw-view-switcher {
+  display: inline-flex;
+  background: var(--control-bg);
+  border-radius: var(--radius-pill);
+  padding: 4px;
+  gap: 2px;
+  box-shadow: var(--shadow-card);
+}
+
+.view-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 160ms var(--ease);
+  white-space: nowrap;
+}
+
+.view-tab:hover { color: var(--text-primary); background: rgba(128, 128, 128, 0.08); }
+
+.view-tab.active {
+  background: var(--switcher-active);
+  color: var(--text-primary);
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+}
+
+.hb-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.pill-btn {
+  border: none;
+  background: var(--control-bg);
+  color: var(--text-primary);
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: var(--shadow-card);
+  transition: all 160ms var(--ease);
+  white-space: nowrap;
+}
+
+.pill-btn:hover:not(:disabled) {
+  background: var(--control-hover);
+  transform: translateY(-1px);
+}
+
+.pill-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.pill-btn.primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+  box-shadow: 0 4px 14px var(--accent-soft);
+}
+
+.pill-btn.primary:hover:not(:disabled) { background: var(--accent-hover); }
+
+.pill-btn.danger { color: var(--danger); }
+.pill-btn.danger:hover:not(:disabled) { background: var(--danger-bg); }
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  justify-content: center;
+}
+
+/* Calibration Strip */
+.calibration-bar {
+  min-height: var(--toolbar-h);
+  margin: 0 20px 10px;
+  background: var(--surface);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  gap: 10px;
+  flex-wrap: wrap;
+  z-index: 20;
+}
+
+.calib-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.calib-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.seg-control {
+  display: inline-flex;
+  background: var(--surface-subtle);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+  gap: 2px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11.3px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 140ms var(--ease);
+  white-space: nowrap;
+}
+
+.seg-btn:hover { color: var(--text-primary); }
+
+.seg-btn.active {
+  background: var(--switcher-active);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.calib-select {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 5px 10px;
+  font-size: 11.8px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  outline: none;
+}
+
+/* ==========================================================================
+   WORKSPACES
+   ========================================================================== */
+.workspace {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 20px 18px;
+  gap: 16px;
+}
+
+.workspace.active { display: flex; }
+
+.mobile-pane-bar {
+  display: none;
+  margin: 0 20px 10px;
+  background: var(--surface);
+  border-radius: var(--radius-pill);
+  padding: 5px 10px;
+  gap: 8px;
+}
+
+.editor-pane {
+  width: 47%;
+  min-width: 390px;
+  max-width: 680px;
+  height: 100%;
+  overflow-y: auto;
+  padding: 2px 6px 24px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.preview-pane {
+  flex: 1;
+  height: 100%;
+  overflow: auto;
+  background: var(--surface);
+  border-radius: 22px;
+  box-shadow: var(--shadow-card);
+  padding: 18px 20px 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: safe center;
+}
+
+.preview-status-pill {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  margin-bottom: 14px;
+  background: var(--switcher-active);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 5px 14px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.pill-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-weight: 600;
+  user-select: none;
+  padding-left: 8px;
+  border-left: 1px solid var(--border-strong);
+}
+
+.pill-toggle input {
+  accent-color: var(--accent);
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.pill-align-select {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  outline: none;
+}
+
+.rs-page-footer {
+  position: absolute;
+  bottom: 7mm;
+  left: var(--sheet-pad-x);
+  right: var(--sheet-pad-x);
+  font-size: 8.5pt;
+  color: #555555;
+  line-height: 1;
+  pointer-events: none;
+}
+.rs-page-footer.align-left { text-align: left; }
+.rs-page-footer.align-center { text-align: center; }
+.rs-page-footer.align-right { text-align: right; }
+
+/* ==========================================================================
+   SECTION CARDS, DRAG & DROP, SWITCHES & CONTROLS
+   ========================================================================== */
+.adw-section-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: opacity 150ms var(--ease), border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+}
+
+.adw-section-card.is-disabled { opacity: 0.62; }
+.adw-section-card.is-dragging { opacity: 0.45; }
+.adw-section-card.drag-over-top { box-shadow: 0 -3px 0 0 var(--accent), var(--shadow-card); }
+.adw-section-card.drag-over-bottom { box-shadow: 0 3px 0 0 var(--accent), var(--shadow-card); }
+
+.adw-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.adw-section-header:hover { background: var(--surface-hover); }
+
+.sec-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.drag-handle {
+  color: var(--text-muted);
+  cursor: grab;
+  padding: 2px 3px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.drag-handle:hover { color: var(--text-primary); background: var(--surface-subtle); }
+.drag-handle:active { cursor: grabbing; }
+
+.sec-chevron {
+  width: 15px;
+  height: 15px;
+  color: var(--text-muted);
+  transition: transform 150ms var(--ease);
+  flex-shrink: 0;
+}
+
+.adw-section-card.open .sec-chevron { transform: rotate(90deg); }
+
+.sec-name {
+  font-weight: 700;
+  font-size: 12.8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sec-count-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.sec-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.page-break-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  border-radius: var(--radius-pill);
+  height: 24px;
+  padding: 0 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.page-break-btn:hover { background: var(--control-hover); color: var(--text-primary); }
+
+.page-break-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.order-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.order-btn:hover:not(:disabled) {
+  background: var(--control-hover);
+  color: var(--text-primary);
+}
+
+.order-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.adw-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 38px;
+  height: 22px;
+  flex-shrink: 0;
+  cursor: pointer;
+  margin-left: 2px;
+}
+
+.adw-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+
+.adw-switch-track {
+  width: 38px;
+  height: 22px;
+  background: var(--switch-off);
+  border-radius: var(--radius-pill);
+  transition: background 160ms var(--ease);
+  position: relative;
+}
+
+.adw-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  transition: transform 160ms var(--ease);
+}
+
+.adw-switch input:checked + .adw-switch-track { background: var(--accent); }
+.adw-switch input:checked + .adw-switch-track::after { transform: translateX(16px); }
+
+.adw-section-body {
+  display: none;
+  padding: 13px 14px;
+  border-top: 1px solid var(--border);
+  flex-direction: column;
+  gap: 10px;
+}
+
+.adw-section-card.open .adw-section-body { display: flex; }
+
+.sec-rename-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.sec-rename-row label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.form-field { display: flex; flex-direction: column; gap: 4px; }
+.form-field.full { grid-column: 1 / -1; }
+
+.field-label {
+  font-size: 11.4px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.adw-input, .adw-textarea, .adw-select {
+  width: 100%;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  color: var(--text-primary);
+  font-size: 12.5px;
+  transition: border-color 140ms var(--ease), box-shadow 140ms var(--ease), background 140ms var(--ease);
+}
+
+.adw-input:focus, .adw-textarea:focus, .adw-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface-hover);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.adw-textarea { resize: vertical; min-height: 76px; line-height: 1.48; }
+
+.inline-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.8px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.inline-check input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 14px;
+  height: 14px;
+}
+
+.entry-card {
+  background: var(--control-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.entry-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.entry-card-title {
+  font-size: 12.4px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.entry-card-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.mini-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  border-radius: var(--radius-pill);
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mini-btn:hover:not(:disabled) { background: var(--control-hover); color: var(--text-primary); }
+.mini-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.mini-btn.danger:hover { background: var(--danger-bg); color: var(--danger); }
+.mini-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+
+.bullets-wrap { display: flex; flex-direction: column; gap: 7px; }
+.bullet-row { display: flex; align-items: flex-start; gap: 6px; }
+.bullet-dot { margin-top: 8px; color: var(--text-muted); font-weight: 700; }
+.bullet-input-col { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+
+.ats-hint { font-size: 11px; display: flex; align-items: center; gap: 5px; }
+.ats-hint.ok { color: var(--success); }
+.ats-hint.warn { color: var(--warning); }
+.ats-hint.muted { color: var(--text-muted); }
+
+.add-row-btn {
+  border: 1.5px dashed var(--border-strong);
+  background: transparent;
+  color: var(--accent);
+  border-radius: var(--radius-pill);
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 140ms var(--ease);
+  width: 100%;
+}
+
+.add-row-btn:hover { background: var(--accent-soft); }
+
+.add-custom-sec-bar {
+  display: flex;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+/* ==========================================================================
+   RESUME & COVER LETTER PAPER SHEETS (ALWAYS WHITE + DARK INK)
+   ========================================================================== */
+.paper-zoom-wrapper {
+  transform-origin: top left;
+  transition: transform 140ms ease;
+  position: relative;
+}
+
+.paper-stage {
+  position: relative;
+}
+
+.paper-pages-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: max-content;
+}
+
+.paper-page-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.page-caption {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+  user-select: none;
+}
+
+.resume-sheet,
+.cover-sheet {
+  background: #ffffff !important;
+  color: #111111 !important;
+  box-shadow: var(--shadow-sheet);
+  border-radius: 3px;
+  width: 210mm;
+  height: 297mm;
+  padding: var(--sheet-pad-y) var(--sheet-pad-x);
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+
+.resume-sheet.paper-letter,
+.cover-sheet.paper-letter {
+  width: 215.9mm;
+  height: 279.4mm;
+}
+
+.measure-host {
+  position: fixed;
+  left: -99999px;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.measure-host .resume-sheet,
+.measure-host .cover-sheet {
+  height: auto !important;
+  overflow: visible !important;
+  box-shadow: none !important;
+}
+
+/* Page Break Visual Guides (screen-only) */
+.page-break-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.page-break-line {
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  border-top: 2px dashed rgba(158, 108, 165, 0.72);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.page-break-badge {
+  transform: translateY(-50%);
+  background: #9e6ca5;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Manual page-break marker inside preview */
+.rs-manual-break-hint {
+  border-top: 1.5px dotted rgba(158, 108, 165, 0.55);
+  margin: 6pt 0 2pt;
+  padding-top: 2pt;
+  font-family: var(--font-mono);
+  font-size: 7.5pt;
+  color: #8b5c92;
+  text-align: right;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.resume-sheet.density-compact,
+.cover-sheet.density-compact {
+  --r-fs: 9.5pt; --r-lh: 1.28; --r-sec-gap: 8pt; --r-item-gap: 5pt; --r-h1: 18pt; --r-h2: 10.5pt;
+}
+.resume-sheet.density-standard,
+.cover-sheet.density-standard {
+  --r-fs: 10.2pt; --r-lh: 1.36; --r-sec-gap: 11pt; --r-item-gap: 7pt; --r-h1: 20pt; --r-h2: 11pt;
+}
+.resume-sheet.density-comfortable,
+.cover-sheet.density-comfortable {
+  --r-fs: 10.8pt; --r-lh: 1.44; --r-sec-gap: 14pt; --r-item-gap: 9pt; --r-h1: 21.5pt; --r-h2: 11.5pt;
+}
+
+.resume-sheet,
+.cover-sheet { font-size: var(--r-fs); line-height: var(--r-lh); }
+
+.resume-sheet a,
+.cover-sheet a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(17, 17, 17, 0.35);
+  text-underline-offset: 2px;
+}
+
+.resume-sheet.tpl-modern a,
+.cover-sheet.tpl-modern a {
+  color: #1d4ed8;
+  text-decoration-color: rgba(29, 78, 216, 0.35);
+}
+
+.tpl-classic { font-family: var(--font-serif); }
+.tpl-classic .rs-header { text-align: center; margin-bottom: var(--r-sec-gap); }
+.tpl-classic .rs-name { font-size: var(--r-h1); font-weight: 700; letter-spacing: 0.02em; margin: 0 0 2pt; color: #111111; }
+.tpl-classic .rs-headline { font-size: 10.5pt; font-style: italic; color: #2c2c2c; margin-bottom: 3pt; }
+.tpl-classic .rs-contact { font-size: 9.2pt; color: #222222; line-height: 1.35; }
+.tpl-classic .rs-sec-title {
+  font-size: var(--r-h2); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  border-bottom: 1pt solid #111111; padding-bottom: 1.5pt; margin: var(--r-sec-gap) 0 5pt; color: #111111;
+}
+
+.tpl-modern { font-family: var(--font-sans); }
+.tpl-modern .rs-header { text-align: left; border-bottom: 1.5pt solid #1e293b; padding-bottom: 7pt; margin-bottom: var(--r-sec-gap); }
+.tpl-modern .rs-name { font-size: var(--r-h1); font-weight: 800; letter-spacing: -0.02em; margin: 0 0 2pt; color: #0f172a; }
+.tpl-modern .rs-headline { font-size: 10.8pt; font-weight: 600; color: #1d4ed8; margin-bottom: 4pt; }
+.tpl-modern .rs-contact { font-size: 9.2pt; color: #334155; line-height: 1.38; }
+.tpl-modern .rs-sec-title {
+  font-size: var(--r-h2); font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
+  color: #0f172a; border-bottom: 0.75pt solid #cbd5e1; padding-bottom: 2pt; margin: var(--r-sec-gap) 0 5.5pt;
+}
+
+.tpl-academic { font-family: var(--font-serif); }
+.tpl-academic .rs-header { text-align: left; border-bottom: 1.25pt solid #111111; padding-bottom: 6pt; margin-bottom: var(--r-sec-gap); }
+.tpl-academic .rs-name { font-size: var(--r-h1); font-weight: 700; margin: 0 0 2pt; color: #111111; }
+.tpl-academic .rs-headline { font-size: 10.5pt; color: #333333; margin-bottom: 3pt; }
+.tpl-academic .rs-contact { font-size: 9.2pt; color: #222222; }
+.tpl-academic .rs-sec-title {
+  font-size: var(--r-h2); font-weight: 700; font-variant: small-caps; letter-spacing: 0.05em;
+  border-bottom: 0.75pt solid #444444; padding-bottom: 1.5pt; margin: var(--r-sec-gap) 0 5pt; color: #111111;
+}
+
+.rs-section { margin-bottom: 2pt; }
+.rs-entry { margin-bottom: var(--r-item-gap); break-inside: avoid; page-break-inside: avoid; }
+.rs-entry-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.rs-entry-primary { font-weight: 700; color: #111111; }
+.rs-entry-secondary { font-style: italic; color: #222222; }
+.tpl-modern .rs-entry-secondary { font-style: normal; font-weight: 500; color: #334155; }
+.rs-entry-meta { font-size: 0.94em; color: #222222; white-space: nowrap; flex-shrink: 0; }
+.rs-bullets { margin: 2.5pt 0 0 14pt; padding: 0; list-style-type: disc; }
+.rs-bullets li { margin-bottom: 1.8pt; }
+.rs-summary-text { margin: 0; white-space: pre-line; }
+.rs-skills-list { display: flex; flex-direction: column; gap: 2.5pt; }
+.rs-skill-line { margin: 0; }
+.rs-pub-item { margin-bottom: 4.5pt; padding-left: 14pt; text-indent: -14pt; break-inside: avoid; }
+
+/* Cover Letter Specific */
+.cl-date { margin-top: 16pt; margin-bottom: 14pt; color: #222222; }
+.cl-recipient { margin-bottom: 16pt; line-height: 1.4; color: #111111; }
+.cl-salutation { margin-bottom: 11pt; font-weight: 600; color: #111111; }
+.cl-paragraph { margin: 0 0 10.5pt; color: #111111; white-space: pre-line; }
+.cl-signoff { margin-top: 18pt; }
+.cl-sign-name { margin-top: 22pt; font-weight: 700; color: #111111; }
+.cl-sign-role { font-size: 0.94em; color: #333333; }
+
+/* ==========================================================================
+   ATS X-RAY & PRINT GUIDE
+   ========================================================================== */
+.xray-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 2px 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-content: start;
+}
+
+.xray-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.xray-card.full { grid-column: 1 / -1; }
+.xray-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.xray-title { font-size: 14.5px; font-weight: 700; margin: 0; }
+.score-ring-wrap { display: flex; align-items: center; gap: 16px; }
+
+.score-pill-lg {
+  min-width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid var(--success);
+  background: var(--surface-subtle);
+  flex-shrink: 0;
+}
+
+.score-pill-lg.warn { border-color: var(--warning); }
+.score-pill-lg.bad { border-color: var(--danger); }
+.score-num { font-size: 22px; font-weight: 800; line-height: 1; }
+.score-sub { font-size: 10px; color: var(--text-muted); font-weight: 700; margin-top: 2px; }
+
+.audit-list { display: flex; flex-direction: column; gap: 8px; max-height: 290px; overflow-y: auto; }
+.audit-item {
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.audit-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+.audit-badge.pass { background: var(--success-bg); color: var(--success); }
+.audit-badge.warn { background: var(--warning-bg); color: var(--warning); }
+.audit-badge.fail { background: var(--danger-bg); color: var(--danger); }
+
+.kw-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.kw-chip { font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: var(--radius-pill); }
+.kw-chip.matched { background: var(--success-bg); color: var(--success); }
+.kw-chip.missing { background: var(--warning-bg); color: var(--warning); }
+
+.plaintext-box {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 360px;
+  overflow-y: auto;
+  color: var(--text-secondary);
+}
+
+.print-guide-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 2px 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.print-guide-grid {
+  width: 100%;
+  max-width: 980px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-content: start;
+}
+
+.metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.metric-box {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 11px 13px;
+}
+.metric-label { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+.metric-val { font-size: 16px; font-weight: 700; margin-top: 2px; }
+
+/* ==========================================================================
+   MODALS & TOAST
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 16, 19, 0.56);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+
+.adw-dialog {
+  background: var(--surface-hover);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  width: 100%;
+  max-width: 440px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-hud);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.adw-dialog h3 { margin: 0; font-size: 16px; }
+.adw-dialog p { margin: 0; color: var(--text-secondary); font-size: 13px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+
+.toast-banner {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--text-primary);
+  color: var(--bg);
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease;
+  z-index: 120;
+  box-shadow: var(--shadow-hud);
+}
+.toast-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .offline-badge { display: none; }
+  .xray-container, .print-guide-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .adw-headerbar { flex-wrap: wrap; height: auto; padding: 12px 16px; }
+  .calibration-bar { margin: 0 16px 10px; border-radius: var(--radius-lg); }
+  .workspace { padding: 0 16px 16px; }
+  .mobile-pane-bar { display: flex; }
+  .editor-pane { width: 100%; max-width: none; min-width: 0; }
+  .preview-pane { display: none; width: 100%; }
+  .workspace.mobile-show-preview .editor-pane { display: none; }
+  .workspace.mobile-show-preview .preview-pane { display: flex; }
+}
+
+/* ==========================================================================
+   TRUE VECTOR PRINT (@media print)
+   ========================================================================== */
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .app-shell { display: block !important; height: auto !important; overflow: visible !important; }
+  .ambient-bg,
+  .grain-overlay,
+  .adw-headerbar,
+  .calibration-bar,
+  .mobile-pane-bar,
+  .editor-pane,
+  .preview-status-pill,
+  .page-break-overlay,
+  .page-caption,
+  .measure-host,
+  .rs-manual-break-hint,
+  #ws-xray,
+  #ws-print,
+  .modal-backdrop,
+  .toast-banner { display: none !important; }
+
+  body:not(.printing-cover-letter) #ws-cover { display: none !important; }
+  body:not(.printing-cover-letter) #ws-editor { display: block !important; overflow: visible !important; padding: 0 !important; }
+
+  body.printing-cover-letter #ws-editor { display: none !important; }
+  body.printing-cover-letter #ws-cover { display: block !important; overflow: visible !important; padding: 0 !important; }
+
+  .preview-pane {
+    display: block !important; padding: 0 !important; margin: 0 !important;
+    background: #ffffff !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible !important;
+  }
+  .paper-zoom-wrapper, .paper-stage, .paper-pages-stack, .paper-page-wrap {
+    transform: none !important; width: 100% !important; height: auto !important;
+    display: block !important; gap: 0 !important; margin: 0 !important; padding: 0 !important;
+  }
+  .resume-sheet, .cover-sheet {
+    width: 210mm !important; height: 296.7mm !important;
+    padding: var(--sheet-pad-y) var(--sheet-pad-x) !important;
+    margin: 0 !important; overflow: hidden !important;
+    box-shadow: none !important; border-radius: 0 !important;
+    position: relative !important;
+    box-sizing: border-box !important;
+  }
+  .resume-sheet.paper-letter, .cover-sheet.paper-letter {
+    width: 215.9mm !important; height: 279.1mm !important;
+  }
+  .paper-page-wrap:not(:last-child) {
+    break-after: page !important;
+    page-break-after: always !important;
+  }
+  .rs-page-break {
+    break-before: page !important;
+    page-break-before: always !important;
+    margin-top: 0 !important;
+  }
+  .rs-sec-title { break-after: avoid; page-break-after: avoid; }
+  .rs-entry, .rs-pub-item { break-inside: avoid; page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="ambient-bg" aria-hidden="true">
+  <div class="blob blob-hero-pearl"></div>
+  <div class="blob blob-hero-orchid"></div>
+  <div class="blob blob-hero-orange"></div>
+  <div class="blob blob-hero-red"></div>
+  <div class="blob blob-footer-left"></div>
+  <div class="blob blob-footer-right"></div>
+</div>
+<div class="grain-overlay" aria-hidden="true"></div>
+
+<div class="app-shell">
+  <header class="adw-headerbar">
+    <div class="hb-left">
+      <span class="brand-italic" title="Resume Lite">Resume Lite</span>
+      <span class="offline-badge">100% Offline &bull; CSP Locked</span>
+    </div>
+
+    <nav class="adw-view-switcher" aria-label="Workspaces">
+      <button type="button" class="view-tab active" data-ws="ws-editor">Resume</button>
+      <button type="button" class="view-tab" data-ws="ws-cover">Cover Letter</button>
+      <button type="button" class="view-tab" data-ws="ws-xray">ATS X-Ray</button>
+      <button type="button" class="view-tab" data-ws="ws-print">Print Guide</button>
+    </nav>
+
+    <div class="hb-right">
+      <button type="button" class="pill-btn icon-btn" id="btn-undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg>
+      </button>
+      <button type="button" class="pill-btn icon-btn" id="btn-redo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 14 20 9 15 4"></polyline><path d="M4 20v-7a4 4 0 0 1 4-4h12"></path></svg>
+      </button>
+      <button type="button" class="pill-btn" id="btn-start-blank" title="Start with a blank resume">Start Blank</button>
+      <button type="button" class="pill-btn icon-btn" id="btn-theme-toggle" title="Toggle Light / Dark Theme" aria-label="Toggle theme">
+        <svg id="theme-icon-sun" style="display:none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        <svg id="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+      <button type="button" class="pill-btn danger" id="btn-reset-open" title="Clear all fields from RAM">Reset</button>
+    </div>
+  </header>
+
+  <!-- Template & Page Calibration Bar -->
+  <div class="calibration-bar">
+    <div class="calib-group">
+      <span class="calib-label">Format</span>
+      <div class="seg-control" id="tpl-switcher">
+        <button type="button" class="seg-btn active" data-tpl="classic">Classic ATS</button>
+        <button type="button" class="seg-btn" data-tpl="modern">Modern Executive</button>
+        <button type="button" class="seg-btn" data-tpl="academic">Academic CV</button>
+      </div>
+    </div>
+
+    <div class="calib-group">
+      <span class="calib-label">Paper</span>
+      <div class="seg-control" id="paper-switcher" role="group" aria-label="Paper Size">
+        <button type="button" class="seg-btn active" data-paper="A4">A4</button>
+        <button type="button" class="seg-btn" data-paper="letter">US Letter</button>
+      </div>
+
+      <span class="calib-label">Density</span>
+      <select id="sel-density" class="calib-select" aria-label="Typography Density">
+        <option value="compact">Compact</option>
+        <option value="standard" selected>Standard</option>
+        <option value="comfortable">Comfortable</option>
+      </select>
+
+      <span class="calib-label">Zoom</span>
+      <div class="seg-control" id="zoom-switcher">
+        <button type="button" class="seg-btn" data-zoom="0.75">75%</button>
+        <button type="button" class="seg-btn" data-zoom="1">100%</button>
+        <button type="button" class="seg-btn active" data-zoom="fit">Fit</button>
+      </div>
+
+      <button type="button" class="pill-btn primary" id="btn-quick-print">Export PDF</button>
+    </div>
+  </div>
+
+  <!-- Mobile Pane Switcher -->
+  <div class="mobile-pane-bar">
+    <button type="button" class="seg-btn active" id="mob-btn-edit">Edit Sections</button>
+    <button type="button" class="seg-btn" id="mob-btn-prev">Live Paper Preview</button>
+  </div>
+
+  <!-- WORKSPACE 1: RESUME EDITOR & LIVE PREVIEW -->
+  <main id="ws-editor" class="workspace active">
+    <section class="editor-pane" id="editor-pane" aria-label="Resume Section Editor"></section>
+
+    <section class="preview-pane" id="preview-pane" aria-label="Live Paper Preview">
+      <div class="preview-status-pill" id="preview-status-pill">
+        <span id="status-paper-label">A4 (210 &times; 297 mm)</span>
+        <span>&bull;</span>
+        <span id="status-page-est">1 page</span>
+        <span>&bull;</span>
+        <span id="status-ats-score">ATS Score: 96/100</span>
+        <label class="pill-toggle" title="When ON, if a section doesn't fit on the current page, the whole section moves cleanly to the next page">
+          <input type="checkbox" id="chk-keep-sections" checked>
+          <span>Keep sections whole</span>
+        </label>
+        <label class="pill-toggle" title="Show a clean 'Page 1 of 2' footer inside the document (off by default)">
+          <input type="checkbox" id="chk-page-numbers">
+          <span>Page #</span>
+        </label>
+        <select id="sel-page-num-align" class="pill-align-select" aria-label="Page number alignment" style="display:none;">
+          <option value="left">Left</option>
+          <option value="center" selected>Center</option>
+          <option value="right">Right</option>
+        </select>
+      </div>
+      <div class="paper-zoom-wrapper" id="paper-zoom-wrapper">
+        <div class="paper-pages-stack" id="resume-pages-stack"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- WORKSPACE 2: COVER LETTER EDITOR & LIVE PREVIEW -->
+  <main id="ws-cover" class="workspace">
+    <section class="editor-pane" id="cover-editor-pane" aria-label="Cover Letter Editor"></section>
+
+    <section class="preview-pane" id="cover-preview-pane" aria-label="Live Cover Letter Preview">
+      <div class="preview-status-pill">
+        <span id="cl-status-paper">A4 (210 &times; 297 mm)</span>
+        <span>&bull;</span>
+        <span id="cl-status-words">0 words</span>
+        <span>&bull;</span>
+        <span>Synced with Resume Header</span>
+      </div>
+      <div class="paper-zoom-wrapper" id="cl-zoom-wrapper">
+        <div class="paper-pages-stack" id="cover-pages-stack"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- WORKSPACE 3: ATS X-RAY & KEYWORD MATCHER -->
+  <main id="ws-xray" class="workspace">
+    <div class="xray-container">
+      <div class="xray-card">
+        <div class="xray-card-head">
+          <h2 class="xray-title">ATS Parse-Safety Audit</h2>
+          <span class="sec-count-badge" id="xray-page-badge">1.0 pages</span>
+        </div>
+        <div class="score-ring-wrap">
+          <div class="score-pill-lg" id="xray-score-ring">
+            <span class="score-num" id="xray-score-num">95</span>
+            <span class="score-sub">/ 100</span>
+          </div>
+          <div>
+            <div style="font-weight:700; font-size:13.5px;" id="xray-score-verdict">Excellent ATS Compatibility</div>
+            <div style="font-size:12px; color:var(--text-secondary); margin-top:3px;">
+              Single-column DOM hierarchy with standard headings, quantifiable metrics, and zero unparseable graphics.
+            </div>
+          </div>
+        </div>
+        <div class="audit-list" id="xray-audit-list"></div>
+      </div>
+
+      <div class="xray-card">
+        <div class="xray-card-head">
+          <h2 class="xray-title">Offline Job Description Keyword Matcher</h2>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button type="button" class="mini-btn" id="btn-sample-jd">Load Sample JD</button>
+            <button type="button" class="mini-btn" id="btn-clear-jd">Clear</button>
+          </div>
+        </div>
+        <textarea id="jd-textarea" class="adw-textarea" style="min-height:110px;" placeholder="Paste target Job Description here (100% offline — processed purely in RAM)..."></textarea>
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-weight:700; font-size:13px;">Keyword Match Rate: <span id="jd-match-pct" style="color:var(--accent);">—</span></span>
+          <span style="font-size:11.5px; color:var(--text-muted);" id="jd-match-counts">Paste a JD to analyze</span>
+        </div>
+        <div>
+          <div style="font-size:11.5px; font-weight:700; color:var(--success); margin-bottom:5px;">Matched Keywords</div>
+          <div class="kw-chips" id="jd-matched-chips"></div>
+        </div>
+        <div>
+          <div style="font-size:11.5px; font-weight:700; color:var(--warning); margin-bottom:5px;">Missing / Opportunity Keywords</div>
+          <div class="kw-chips" id="jd-missing-chips"></div>
+        </div>
+      </div>
+
+      <div class="xray-card full">
+        <div class="xray-card-head">
+          <h2 class="xray-title">Linear Plain-Text ATS Simulator (Exact DOM Extraction Order)</h2>
+          <button type="button" class="pill-btn" id="btn-copy-plaintext">Copy Plain Text</button>
+        </div>
+        <div class="plaintext-box" id="xray-plaintext"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- WORKSPACE 4: PRINT & EXPORT GUIDE -->
+  <main id="ws-print" class="workspace">
+    <div class="print-guide-container">
+      <div class="print-guide-grid">
+        <div class="xray-card">
+          <h2 class="xray-title">Page-Fit &amp; PDF Export Calibration</h2>
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Estimated Pages</div>
+              <div class="metric-val" id="pg-est-pages">1.0</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Active Word Count</div>
+              <div class="metric-val" id="pg-word-count">0</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Paper Dimensions</div>
+              <div class="metric-val" id="pg-paper-dim">A4</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">ATS Parse Score</div>
+              <div class="metric-val" id="pg-ats-score">95/100</div>
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-top:4px;">
+            <div class="form-field">
+              <label class="field-label" for="pg-sel-paper">Paper Size</label>
+              <select id="pg-sel-paper" class="adw-select">
+                <option value="A4">A4 (210 &times; 297 mm)</option>
+                <option value="letter">US Letter (8.5 &times; 11 in)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="pg-sel-margin">Print Margins</label>
+              <select id="pg-sel-margin" class="adw-select">
+                <option value="narrow">Narrow (10 mm / 0.4 in)</option>
+                <option value="standard" selected>Standard (14 mm / 0.55 in)</option>
+                <option value="wide">Wide (19 mm / 0.75 in)</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label class="field-label" for="pg-sel-density">Typography Density</label>
+              <select id="pg-sel-density" class="adw-select">
+                <option value="compact">Compact (Fits more on 1 page)</option>
+                <option value="standard" selected>Standard (Balanced readability)</option>
+                <option value="comfortable">Comfortable (Generous whitespace)</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label class="inline-check" style="padding:4px 0;">
+                <input type="checkbox" id="pg-chk-keep-sections" checked>
+                <span><strong>Keep whole sections together</strong> — move a section to the next page instead of splitting it across pages</span>
+              </label>
+            </div>
+            <div class="form-field">
+              <label class="inline-check" style="padding:6px 0;">
+                <input type="checkbox" id="pg-chk-page-numbers">
+                <span><strong>Show page numbers</strong> (e.g. Page 1 of 2)</span>
+              </label>
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="pg-sel-page-num-align">Footer Position</label>
+              <select id="pg-sel-page-num-align" class="adw-select">
+                <option value="left">Bottom Left</option>
+                <option value="center" selected>Bottom Center</option>
+                <option value="right">Bottom Right</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" class="pill-btn primary" id="btn-print-main" style="justify-content:center; padding:9px 14px; font-size:13px;">
+            Export Resume as Vector PDF
+          </button>
+          <button type="button" class="pill-btn" id="btn-print-cover-main" style="justify-content:center; padding:8px 14px; font-size:12.5px;">
+            Export Cover Letter as Vector PDF
+          </button>
+        </div>
+
+        <div class="xray-card">
+          <h2 class="xray-title">Vector PDF Pre-Flight &amp; Browser Settings</h2>
+          <div class="audit-list" id="pg-preflight-list"></div>
+          <div style="background:var(--surface-subtle); border:1px solid var(--border); border-radius:8px; padding:11px; font-size:12px; color:var(--text-secondary); line-height:1.5;">
+            <strong style="color:var(--text-primary);">Recommended Browser Print Dialog Settings:</strong>
+            <ul style="margin:6px 0 0 16px; padding:0;">
+              <li><strong>Destination:</strong> Save as PDF</li>
+              <li><strong>Margins:</strong> Default (internal padding handles page margins automatically)</li>
+              <li><strong>Headers and footers:</strong> Automatically hidden by <code>@page { margin: 0 }</code> in Chrome/Edge/Brave; if using Safari/older Firefox, uncheck <em>Headers and footers</em></li>
+              <li><strong>Scale:</strong> 100% (Default)</li>
+            </ul>
+          </div>
+          <div style="background:var(--surface-subtle); border:1px solid var(--border); border-radius:8px; padding:11px; font-size:12px; color:var(--text-secondary); line-height:1.5;">
+            <strong style="color:var(--text-primary);">Privacy Guarantee:</strong> Zero cookies, zero <code>localStorage</code>, zero telemetry, zero external requests. Enforced by a strict Content Security Policy (<code>default-src 'none'</code>). Export your PDF when you're done and close the tab.
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Reset Confirmation Dialog -->
+<div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+  <div class="adw-dialog">
+    <h3 id="reset-modal-title">Clear &amp; Reset All Data?</h3>
+    <p>This will wipe all resume and cover letter fields from memory and give you a clean blank document. Make sure you've exported your PDF first.</p>
+    <div class="dialog-actions">
+      <button type="button" class="pill-btn" id="btn-reset-cancel">Cancel</button>
+      <button type="button" class="pill-btn danger" id="btn-reset-confirm">Clear &amp; Start Blank</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Custom Section Dialog -->
+<div class="modal-backdrop" id="custom-sec-modal" role="dialog" aria-modal="true" aria-labelledby="custom-sec-title">
+  <div class="adw-dialog">
+    <h3 id="custom-sec-title">Add Custom Section</h3>
+    <p>Create any section your field or region requires (e.g., Teaching, Clinical Rotations, Bar Admissions, Open Source, Core Competencies).</p>
+    <div class="form-field">
+      <label class="field-label" for="custom-sec-name-input">Section Heading</label>
+      <input id="custom-sec-name-input" class="adw-input" placeholder="e.g. Teaching Experience">
+    </div>
+    <div class="form-field">
+      <label class="field-label" for="custom-sec-type-select">Section Layout Type</label>
+      <select id="custom-sec-type-select" class="adw-select">
+        <option value="entries">Detailed Entries (Title, Subtitle, Date, Location + Bullets)</option>
+        <option value="compact">Compact Rows (Title, Detail, Date — like Awards/Licenses)</option>
+        <option value="keyval">Category: Items List (like Skills)</option>
+        <option value="text">Free-Form Paragraph (like Summary / Statement)</option>
+      </select>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="pill-btn" id="btn-custom-sec-cancel">Cancel</button>
+      <button type="button" class="pill-btn primary" id="btn-custom-sec-create">Add Section</button>
+    </div>
+  </div>
+</div>
+
+<div class="measure-host" id="measure-host" aria-hidden="true"></div>
+<div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ========================================================================
+     VOLATILE IN-MEMORY STATE (ZERO STORAGE, ZERO IMPORT, ZERO TELEMETRY)
+     ======================================================================== */
+  const SECTION_META = {
+    summary:        { label: 'Professional Summary / Profile', repeatable: false },
+    experience:     { label: 'Work Experience', repeatable: true },
+    education:      { label: 'Education', repeatable: true },
+    skills:         { label: 'Technical & Core Skills', repeatable: true },
+    projects:       { label: 'Projects', repeatable: true },
+    publications:   { label: 'Publications, Papers & Journals', repeatable: true },
+    patents:        { label: 'Patents & Intellectual Property', repeatable: true },
+    certifications: { label: 'Certifications & Licenses', repeatable: true },
+    awards:         { label: 'Awards, Honors & Scholarships', repeatable: true },
+    leadership:     { label: 'Leadership, Volunteering & Extracurriculars', repeatable: true },
+    languages:      { label: 'Languages', repeatable: true },
+    references:     { label: 'References', repeatable: false }
+  };
+
+  const DEFAULT_TITLES = {
+    summary: 'Professional Summary',
+    experience: 'Work Experience',
+    education: 'Education',
+    skills: 'Technical & Core Skills',
+    projects: 'Projects',
+    publications: 'Publications',
+    patents: 'Patents & Intellectual Property',
+    certifications: 'Certifications & Licenses',
+    awards: 'Awards & Honors',
+    leadership: 'Leadership & Volunteering',
+    languages: 'Languages',
+    references: 'References'
+  };
+
+  const DEFAULT_ORDER = [
+    'summary', 'experience', 'education', 'skills', 'projects',
+    'publications', 'patents', 'certifications', 'awards',
+    'leadership', 'languages', 'references'
+  ];
+
+  const ACTION_VERBS = new Set([
+    'accelerated','achieved','architected','automated','built','championed','collaborated',
+    'consolidated','created','decreased','delivered','deployed','designed','developed',
+    'directed','drove','eliminated','engineered','established','evaluated','executed',
+    'expanded','facilitated','formulated','founded','generated','guided','headed',
+    'implemented','improved','increased','initiated','innovated','integrated','launched',
+    'led','managed','mentored','migrated','modernized','negotiated','optimized',
+    'orchestrated','overhauled','pioneered','planned','produced','published','reduced',
+    'reengineered','refactored','resolved','scaled','secured','shaped','simplified',
+    'spearheaded','standardized','streamlined','strengthened','supervised','transformed',
+    'upgraded','validated'
+  ]);
+
+  const WEAK_PHRASES = [
+    'responsible for', 'helped with', 'worked on', 'duties included',
+    'tasked with', 'assisted in', 'assisted with', 'in charge of'
+  ];
+
+  const STOP_WORDS = new Set([
+    'a','an','the','and','or','but','if','then','else','when','at','by','for','from',
+    'in','into','of','on','to','with','as','is','are','was','were','be','been','being',
+    'have','has','had','do','does','did','will','would','should','could','may','might',
+    'can','must','shall','this','that','these','those','we','you','they','our','your',
+    'their','it','its','who','which','what','where','how','all','any','both','each',
+    'more','most','other','some','such','no','nor','not','only','own','same','so',
+    'than','too','very','just','about','above','across','after','against','along',
+    'among','around','before','behind','below','beneath','beside','between','beyond',
+    'during','except','inside','near','off','out','outside','over','past','since',
+    'through','throughout','toward','under','until','up','upon','within','without',
+    'work','working','role','team','teams','experience','years','year','strong',
+    'skills','ability','including','using','used','use','well','high','new','make',
+    'ensure','support','build','building','looking','seeking','ideal','candidate',
+    'requirements','responsibilities','preferred','required','plus','bonus','etc'
+  ]);
+
+  const MARGIN_MM = {
+    narrow:   { y: 10, x: 11 },
+    standard: { y: 14, x: 15 },
+    wide:     { y: 19, x: 20 }
+  };
+
+  const MM_TO_PX = 96 / 25.4;
+
+  function getSampleState() {
+    return {
+      settings: {
+        template: 'classic',
+        paperSize: 'A4',
+        density: 'standard',
+        margin: 'standard',
+        zoom: 'fit',
+        theme: 'light',
+        keepSectionsTogether: true,
+        showPageNumbers: false,
+        pageNumberAlign: 'center'
+      },
+      sectionOrder: [...DEFAULT_ORDER],
+      sectionTitles: { ...DEFAULT_TITLES },
+      breakBefore: {},
+      enabled: {
+        summary: true,
+        experience: true,
+        education: true,
+        skills: true,
+        projects: true,
+        publications: false,
+        patents: false,
+        certifications: true,
+        awards: false,
+        leadership: false,
+        languages: false,
+        references: false
+      },
+      openSections: {
+        header: true,
+        summary: true,
+        experience: true,
+        education: false,
+        skills: false,
+        projects: false,
+        publications: false,
+        patents: false,
+        certifications: false,
+        awards: false,
+        leadership: false,
+        languages: false,
+        references: false
+      },
+      customSections: {},
+      header: {
+        fullName: 'Alex Rivera',
+        showHeadline: true,
+        headline: 'Senior Software & Platform Engineer',
+        email: 'alex.rivera@example.com',
+        phone: '+1 (416) 555-0194',
+        location: 'Toronto, Canada',
+        linkedin: 'linkedin.com/in/alex-rivera-dev',
+        github: 'github.com/alexrivera-dev',
+        scholar: '',
+        clickableLinks: true
+      },
+      summary: 'Product-minded software engineer with 7+ years of experience building reliable distributed systems, cloud infrastructure, and developer platforms. Reduced API tail latency by 41% and annual cloud compute spend by $340K across multi-region services supporting 12M+ monthly active users.',
+      experience: [
+        {
+          id: 'exp-1',
+          title: 'Senior Platform Engineer',
+          company: 'Northstar Cloud Systems',
+          location: 'Toronto, Canada',
+          startDate: 'Mar 2022',
+          endDate: '',
+          present: true,
+          breakBefore: false,
+          bullets: [
+            'Architected a distributed configuration and service-discovery control plane in Go, sustaining 120K RPS at 4.8ms p99 latency across 3 availability zones.',
+            'Reduced cloud infrastructure spend by 32% ($340K/year) by implementing workload bin-packing, right-sizing, and automated spot-instance draining.',
+            'Led a 5-engineer reliability initiative that cut critical production incidents by 64% over 4 quarters through automated rollback pipelines.'
+          ]
+        },
+        {
+          id: 'exp-2',
+          title: 'Software Engineer II',
+          company: 'Meridian Data Technologies',
+          location: 'Dublin, Ireland',
+          startDate: 'Jul 2019',
+          endDate: 'Feb 2022',
+          present: false,
+          breakBefore: false,
+          bullets: [
+            'Engineered a streaming event-ingestion pipeline processing 1.4 TB/hour with 99.98% delivery reliability and end-to-end OpenTelemetry tracing.',
+            'Optimized PostgreSQL table partitioning and backup archival workflows, decreasing recovery time objective (RTO) from 45 minutes to 7 minutes.'
+          ]
+        }
+      ],
+      education: [
+        {
+          id: 'edu-1',
+          degree: 'M.Sc.',
+          field: 'Computer Science (Distributed Systems)',
+          institution: 'Westbridge University',
+          location: 'Toronto, Canada',
+          gradDate: 'May 2019',
+          showGpa: true,
+          gpa: '3.88 / 4.0',
+          honors: 'Graduate Research Fellowship',
+          coursework: 'Distributed Algorithms, Operating Systems, Database Internals, Network Security'
+        },
+        {
+          id: 'edu-2',
+          degree: 'B.Sc.',
+          field: 'Software Engineering',
+          institution: 'Harborview Institute of Technology',
+          location: 'Dublin, Ireland',
+          gradDate: 'May 2017',
+          showGpa: true,
+          gpa: '3.82 / 4.0',
+          honors: 'First Class Honours',
+          coursework: ''
+        }
+      ],
+      skills: [
+        { id: 'sk-1', category: 'Languages', items: 'Go, TypeScript, Python, Rust, SQL, Bash' },
+        { id: 'sk-2', category: 'Cloud & Infrastructure', items: 'Kubernetes, Docker, Terraform, AWS, GCP, Linux, gRPC, Kafka' },
+        { id: 'sk-3', category: 'Data & Observability', items: 'PostgreSQL, Redis, ClickHouse, Prometheus, OpenTelemetry, Grafana' }
+      ],
+      projects: [
+        {
+          id: 'prj-1',
+          name: 'BeaconKV — Fault-Tolerant Key-Value Store',
+          role: 'Creator & Maintainer',
+          tech: 'Go, Raft, gRPC, Automated Fault Injection',
+          date: '2024',
+          url: 'github.com/alexrivera-dev/beacon-kv',
+          breakBefore: false,
+          bullets: [
+            'Built a replicated key-value engine passing 100% of partition-healing and crash-recovery invariant checks across 400+ simulated network faults.'
+          ]
+        }
+      ],
+      publications: [
+        {
+          id: 'pub-1',
+          type: 'Conference Paper',
+          title: 'Predictable Tail-Latency Scheduling for Multi-Tenant Cloud Workloads',
+          authors: 'Alex Rivera, M. Lindholm, S. Okafor',
+          boldAuthor: 'Alex Rivera',
+          boldMe: true,
+          venue: 'International Symposium on Cloud Computing',
+          year: '2024',
+          details: 'pp. 184–198',
+          doi: '10.1145/example.2024.0184'
+        }
+      ],
+      patents: [
+        {
+          id: 'pat-1',
+          title: 'Adaptive Pre-Warming of Stateless Microservice Sandboxes Using Telemetry Signals',
+          number: 'WO-2024-004821-A1',
+          status: 'Published',
+          date: 'Jun 2024',
+          inventors: 'Alex Rivera, T. Novak'
+        }
+      ],
+      certifications: [
+        {
+          id: 'cert-1',
+          name: 'Certified Kubernetes Administrator (CKA)',
+          issuer: 'Cloud Native Computing Foundation',
+          issueDate: 'Jan 2023',
+          expDate: 'Jan 2026',
+          credential: 'CNCF-CKA-48219'
+        }
+      ],
+      awards: [
+        {
+          id: 'awd-1',
+          title: 'Engineering Excellence Award',
+          issuer: 'Northstar Cloud Systems',
+          date: '2023',
+          description: 'Recognized for delivering zero-downtime multi-region database migration ahead of schedule.'
+        }
+      ],
+      leadership: [
+        {
+          id: 'lead-1',
+          role: 'Open-Source Mentor',
+          organization: 'Cloud Native Community Chapter',
+          location: 'Remote',
+          dateRange: '2021 – Present',
+          breakBefore: false,
+          bullets: [
+            'Mentored 16 early-career developers on Go systems design and code reviews, with 10 mentees securing full-time engineering roles.'
+          ]
+        }
+      ],
+      languages: [
+        { id: 'lang-1', name: 'English', proficiency: 'Native / Bilingual' },
+        { id: 'lang-2', name: 'Spanish', proficiency: 'Professional Working (C1)' },
+        { id: 'lang-3', name: 'French', proficiency: 'Conversational' }
+      ],
+      references: {
+        mode: 'upon_request',
+        items: [
+          {
+            id: 'ref-1',
+            name: 'Morgan Chen',
+            role: 'VP of Engineering',
+            org: 'Northstar Cloud Systems',
+            email: 'm.chen@example.com',
+            phone: '+1 (416) 555-0132'
+          }
+        ]
+      },
+      coverLetter: {
+        date: 'December 17, 2026',
+        recipientName: 'Hiring Manager',
+        recipientTitle: 'Platform Engineering Team',
+        company: 'Example Technologies Inc.',
+        recipientAddress: '100 King Street West, Suite 400\nToronto, Canada',
+        salutation: 'Dear Hiring Manager,',
+        opening: 'I am excited to apply for the Senior Platform Engineer role at Example Technologies. With over seven years of experience designing fault-tolerant cloud infrastructure and high-throughput distributed services, I enjoy turning complex reliability challenges into calm, fast systems that engineering teams love to build on.',
+        body: 'In my current role at Northstar Cloud Systems, I architected a distributed control plane in Go handling 120K requests per second at 4.8ms p99 latency. By pairing automated right-sizing with safer deployment rollbacks, our team reduced annual cloud spend by $340K (32%) and cut critical production incidents by 64%. Previously, at Meridian Data Technologies, I built streaming ingestion pipelines processing 1.4 TB/hour with 99.98% reliability.',
+        closing: 'I would welcome the opportunity to bring this focus on performance, maintainability, and pragmatic engineering to your team. Thank you for considering my application—I look forward to speaking with you.',
+        signOff: 'Sincerely,'
+      },
+      jdText: ''
+    };
+  }
+
+  function getBlankState() {
+    const s = getSampleState();
+    s.sectionOrder = [...DEFAULT_ORDER];
+    s.sectionTitles = { ...DEFAULT_TITLES };
+    s.breakBefore = {};
+    s.customSections = {};
+    s.header = {
+      fullName: '',
+      showHeadline: true,
+      headline: '',
+      email: '',
+      phone: '',
+      location: '',
+      linkedin: '',
+      github: '',
+      scholar: '',
+      clickableLinks: true
+    };
+    s.summary = '';
+    s.experience = [];
+    s.education = [];
+    s.skills = [];
+    s.projects = [];
+    s.publications = [];
+    s.patents = [];
+    s.certifications = [];
+    s.awards = [];
+    s.leadership = [];
+    s.languages = [];
+    s.references = { mode: 'upon_request', items: [] };
+    s.coverLetter = {
+      date: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
+      recipientName: 'Hiring Manager',
+      recipientTitle: '',
+      company: '',
+      recipientAddress: '',
+      salutation: 'Dear Hiring Manager,',
+      opening: '',
+      body: '',
+      closing: '',
+      signOff: 'Sincerely,'
+    };
+    s.jdText = '';
+    return s;
+  }
+
+  let state = getSampleState();
+  let uidCounter = 200;
+  const uid = (p = 'id') => `${p}-${++uidCounter}`;
+  let activeWorkspace = 'ws-editor';
+  let isDirty = false;
+  let dragSourceKey = null;
+  let renderedResumePages = 1;
+
+  /* ========================================================================
+     UNDO / REDO HISTORY STACK (VOLATILE RAM)
+     ======================================================================== */
+  const MAX_HISTORY = 50;
+  let history = [JSON.stringify(state)];
+  let historyIdx = 0;
+  let typingDebounceTimer = null;
+
+  function updateUndoRedoButtons() {
+    document.getElementById('btn-undo').disabled = historyIdx <= 0;
+    document.getElementById('btn-redo').disabled = historyIdx >= history.length - 1;
+  }
+
+  function pushHistory(immediate = true) {
+    isDirty = true;
+    const commit = () => {
+      const snap = JSON.stringify(state);
+      if (snap === history[historyIdx]) return;
+      history = history.slice(0, historyIdx + 1);
+      history.push(snap);
+      if (history.length > MAX_HISTORY) history.shift();
+      else historyIdx++;
+      updateUndoRedoButtons();
+    };
+    clearTimeout(typingDebounceTimer);
+    if (immediate) commit();
+    else typingDebounceTimer = setTimeout(commit, 550);
+  }
+
+  function undo() {
+    clearTimeout(typingDebounceTimer);
+    // If current state has unpushed typed text, push it first so undo reverts it cleanly
+    const curSnap = JSON.stringify(state);
+    if (curSnap !== history[historyIdx]) {
+      history = history.slice(0, historyIdx + 1);
+      history.push(curSnap);
+      if (history.length > MAX_HISTORY) history.shift();
+      else historyIdx++;
+    }
+    if (historyIdx <= 0) return;
+    historyIdx--;
+    state = JSON.parse(history[historyIdx]);
+    syncSettingsUI();
+    renderEditor();
+    renderCoverEditor();
+    renderResumeSheet();
+    renderCoverSheet();
+    updateUndoRedoButtons();
+    showToast('Undid last change');
+  }
+
+  function redo() {
+    clearTimeout(typingDebounceTimer);
+    if (historyIdx >= history.length - 1) return;
+    historyIdx++;
+    state = JSON.parse(history[historyIdx]);
+    syncSettingsUI();
+    renderEditor();
+    renderCoverEditor();
+    renderResumeSheet();
+    renderCoverSheet();
+    updateUndoRedoButtons();
+    showToast('Redid change');
+  }
+
+  /* Accidental tab close / refresh protection */
+  window.addEventListener('beforeunload', (e) => {
+    if (!isDirty) return;
+    e.preventDefault();
+    e.returnValue = '';
+  });
+
+  /* Global Undo/Redo shortcuts when not actively inside a text input */
+  window.addEventListener('keydown', (e) => {
+    const mod = e.ctrlKey || e.metaKey;
+    if (!mod) return;
+    const tag = (document.activeElement?.tagName || '').toLowerCase();
+    const inField = tag === 'input' || tag === 'textarea' || tag === 'select';
+    if (inField) return;
+    if (e.key.toLowerCase() === 'z' && !e.shiftKey) {
+      e.preventDefault();
+      undo();
+    } else if ((e.key.toLowerCase() === 'y') || (e.key.toLowerCase() === 'z' && e.shiftKey)) {
+      e.preventDefault();
+      redo();
+    }
+  });
+
+  document.getElementById('btn-undo').addEventListener('click', undo);
+  document.getElementById('btn-redo').addEventListener('click', redo);
+
+  /* ========================================================================
+     UTILITIES
+     ======================================================================== */
+  const esc = (str) => String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+  function formatHref(raw, type = 'url') {
+    const s = (raw || '').trim();
+    if (!s) return '';
+    if (type === 'email') return `mailto:${s.replace(/^mailto:/i, '')}`;
+    if (type === 'doi') {
+      if (/^https?:\/\//i.test(s)) return s;
+      if (/^10\./.test(s)) return `https://doi.org/${s}`;
+      return `https://${s}`;
+    }
+    if (/^https?:\/\//i.test(s)) return s;
+    return `https://${s}`;
+  }
+
+  function renderContactToken(value, type = 'text') {
+    const s = (value || '').trim();
+    if (!s) return '';
+    if (!state.header.clickableLinks || type === 'text') return esc(s);
+    const href = formatHref(s, type);
+    return `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(s)}</a>`;
+  }
+
+  function getSectionTitle(key) {
+    if (state.customSections[key]) return state.customSections[key].title || 'Custom Section';
+    return state.sectionTitles[key] || DEFAULT_TITLES[key] || key;
+  }
+
+  function getSectionMetaLabel(key) {
+    if (state.customSections[key]) return state.customSections[key].title || 'Custom Section';
+    return SECTION_META[key]?.label || key;
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast-banner');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove('show'), 2300);
+  }
+
+  function wordCount(text) {
+    const t = (text || '').trim();
+    return t ? t.split(/\s+/).length : 0;
+  }
+
+  function analyzeBullet(text) {
+    const t = (text || '').trim();
+    if (!t) return { status: 'muted', msg: 'Enter an impact bullet: Action Verb + Task + Quantifiable Metric' };
+    const lower = t.toLowerCase();
+    const firstWord = lower.replace(/[^a-z]/g, ' ').trim().split(/\s+/)[0] || '';
+    const hasWeak = WEAK_PHRASES.some(p => lower.startsWith(p));
+    const hasVerb = ACTION_VERBS.has(firstWord);
+    const hasMetric = /[\d%$€£¥+]/.test(t);
+
+    if (hasWeak) return { status: 'warn', msg: 'Starts with passive phrasing — lead with a strong action verb.' };
+    if (!hasVerb && !hasMetric) return { status: 'warn', msg: 'ATS Hint: Start with an Action Verb and add a Metric (%, $, count).' };
+    if (!hasMetric) return { status: 'warn', msg: 'Good action verb — add a quantifiable metric (%, $, latency, count).' };
+    if (!hasVerb) return { status: 'warn', msg: 'Strong metric — consider opening with a crisp action verb.' };
+    return { status: 'ok', msg: 'Strong ATS bullet: Action Verb + Quantifiable Impact.' };
+  }
+
+  /* ========================================================================
+     DYNAMIC PRINT CSS, PAPER DIMENSIONS, PAGE BREAK GUIDES & ZOOM
+     ======================================================================== */
+  function getPaperDimsMm() {
+    return state.settings.paperSize === 'letter'
+      ? { w: 215.9, h: 279.4, label: 'US Letter (8.5 × 11 in)' }
+      : { w: 210, h: 297, label: 'A4 (210 × 297 mm)' };
+  }
+
+  function updatePrintStyle() {
+    const size = state.settings.paperSize === 'letter' ? 'letter' : 'A4';
+    const m = MARGIN_MM[state.settings.margin] || MARGIN_MM.standard;
+    document.documentElement.style.setProperty('--sheet-pad-y', `${m.y}mm`);
+    document.documentElement.style.setProperty('--sheet-pad-x', `${m.x}mm`);
+    document.getElementById('dynamic-print-style').textContent = `@page {
+      size: ${size};
+      margin: 0;
+      @top-left { content: none; }
+      @top-center { content: none; }
+      @top-right { content: none; }
+      @bottom-left { content: none; }
+      @bottom-center { content: none; }
+      @bottom-right { content: none; }
+    }`;
+  }
+
+  function getContentHeightPx() {
+    const dims = getPaperDimsMm();
+    const m = MARGIN_MM[state.settings.margin] || MARGIN_MM.standard;
+    const footerReserveMm = state.settings.showPageNumbers ? 6 : 0;
+    return Math.max(200, (dims.h - 2 * m.y - footerReserveMm) * MM_TO_PX);
+  }
+
+  function elementOuterHeight(el) {
+    const cs = window.getComputedStyle(el);
+    return el.getBoundingClientRect().height + parseFloat(cs.marginTop || 0) + parseFloat(cs.marginBottom || 0);
+  }
+
+  function createPaperPageNode(sheetClass) {
+    const page = document.createElement('article');
+    page.className = sheetClass;
+    return page;
+  }
+
+  function finalizePagesStack(stackEl, pages, sheetLabel) {
+    const total = pages.length;
+    stackEl.innerHTML = '';
+    const showNums = !!state.settings.showPageNumbers;
+    const align = state.settings.pageNumberAlign || 'center';
+    pages.forEach((pageEl, idx) => {
+      if (showNums) {
+        const footer = document.createElement('div');
+        footer.className = `rs-page-footer align-${align}`;
+        footer.textContent = `Page ${idx + 1} of ${total}`;
+        pageEl.appendChild(footer);
+      }
+      const wrap = document.createElement('div');
+      wrap.className = 'paper-page-wrap';
+      const cap = document.createElement('div');
+      cap.className = 'page-caption';
+      cap.innerHTML = `<span>${sheetLabel} &mdash; Page ${idx + 1} of ${total}</span><span>${esc(getPaperDimsMm().label)}</span>`;
+      wrap.appendChild(cap);
+      wrap.appendChild(pageEl);
+      stackEl.appendChild(wrap);
+    });
+  }
+
+  function applyZoomFor(stackId, wrapId, paneId) {
+    const wrap = document.getElementById(wrapId);
+    const stack = document.getElementById(stackId);
+    const pane = document.getElementById(paneId);
+    if (!wrap || !stack || !pane || pane.clientWidth === 0) return;
+    const dims = getPaperDimsMm();
+    const sheetW = dims.w * MM_TO_PX;
+    let z = state.settings.zoom;
+    if (z === 'fit') {
+      const avail = Math.max(300, pane.clientWidth - 48);
+      z = Math.min(1.05, Math.max(0.42, avail / sheetW));
+    } else {
+      z = parseFloat(z) || 1;
+    }
+    const rawW = sheetW;
+    const rawH = stack.offsetHeight || (dims.h * MM_TO_PX);
+    wrap.style.transformOrigin = 'top left';
+    wrap.style.transform = `scale(${z})`;
+    wrap.style.width = `${Math.ceil(rawW * z)}px`;
+    wrap.style.height = `${Math.ceil(rawH * z)}px`;
+  }
+
+  function applyZoom() {
+    applyZoomFor('resume-pages-stack', 'paper-zoom-wrapper', 'preview-pane');
+    applyZoomFor('cover-pages-stack', 'cl-zoom-wrapper', 'cover-preview-pane');
+  }
+
+  /* ========================================================================
+     SHARED HEADER HTML
+     ======================================================================== */
+  function buildHeaderHtml() {
+    const h = state.header;
+    const contactParts = [
+      renderContactToken(h.location, 'text'),
+      renderContactToken(h.phone, 'text'),
+      renderContactToken(h.email, 'email'),
+      renderContactToken(h.linkedin, 'url'),
+      renderContactToken(h.github, 'url'),
+      (state.settings.template === 'academic' || h.scholar) ? renderContactToken(h.scholar, h.scholar && h.scholar.toLowerCase().includes('http') ? 'url' : 'text') : ''
+    ].filter(Boolean);
+
+    const sep = state.settings.template === 'classic' ? ' &bull; ' : ' | ';
+    return `
+      <header class="rs-header">
+        <h1 class="rs-name">${esc(h.fullName || 'Your Full Name')}</h1>
+        ${h.showHeadline && h.headline ? `<div class="rs-headline">${esc(h.headline)}</div>` : ''}
+        <div class="rs-contact">${contactParts.join(sep)}</div>
+      </header>
+    `;
+  }
+
+  /* ========================================================================
+     RENDER RESUME PAPER SHEET (STRICT SINGLE-COLUMN ATS DOM)
+     ======================================================================== */
+  function buildResumeSectionHtml(secKey) {
+    const h = state.header;
+    const title = esc(getSectionTitle(secKey));
+
+    if (state.customSections[secKey]) {
+      const cs = state.customSections[secKey];
+      if (cs.type === 'text' && (cs.text || '').trim()) {
+        return `<section class="rs-section"><h2 class="rs-sec-title">${title}</h2><p class="rs-summary-text">${esc(cs.text.trim())}</p></section>`;
+      }
+      if (cs.type === 'keyval' && cs.items.some(i => i.label.trim() || i.value.trim())) {
+        let inner = '';
+        for (const it of cs.items) {
+          if (!it.label.trim() && !it.value.trim()) continue;
+          inner += `<p class="rs-skill-line">${it.label.trim() ? `<strong>${esc(it.label.trim())}:</strong> ` : ''}${esc(it.value.trim())}</p>`;
+        }
+        return `<section class="rs-section"><h2 class="rs-sec-title">${title}</h2><div class="rs-skills-list">${inner}</div></section>`;
+      }
+      if (cs.type === 'compact' && cs.items.length) {
+        let inner = '';
+        for (const it of cs.items) {
+          inner += `<div class="rs-entry" style="margin-bottom:4pt;"><div class="rs-entry-row"><span><strong>${esc(it.title || 'Item')}</strong>${it.detail ? ` &mdash; ${esc(it.detail)}` : ''}</span><span class="rs-entry-meta">${esc(it.date || '')}</span></div></div>`;
+        }
+        return `<section class="rs-section"><h2 class="rs-sec-title">${title}</h2>${inner}</section>`;
+      }
+      if (cs.type === 'entries' && cs.items.length) {
+        let inner = '';
+        for (const it of cs.items) {
+          const bullets = (it.bullets || []).filter(b => b.trim());
+          inner += `<div class="rs-entry${it.breakBefore ? ' rs-entry-break' : ''}">
+            <div class="rs-entry-row"><span class="rs-entry-primary">${esc(it.title || 'Title')}</span><span class="rs-entry-meta">${esc(it.date || '')}</span></div>
+            ${(it.subtitle || it.location) ? `<div class="rs-entry-row"><span class="rs-entry-secondary">${esc(it.subtitle || '')}</span><span class="rs-entry-meta">${esc(it.location || '')}</span></div>` : ''}
+            ${bullets.length ? `<ul class="rs-bullets">${bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+          </div>`;
+        }
+        return `<section class="rs-section"><h2 class="rs-sec-title">${title}</h2>${inner}</section>`;
+      }
+      return '';
+    }
+
+    if (secKey === 'summary' && state.summary.trim()) {
+      return `<section class="rs-section"><h2 class="rs-sec-title">${title}</h2><p class="rs-summary-text">${esc(state.summary.trim())}</p></section>`;
+    }
+
+    if (secKey === 'experience' && state.experience.length) {
+      let inner = '';
+      for (const exp of state.experience) {
+        const dates = [exp.startDate, exp.present ? 'Present' : exp.endDate].filter(Boolean).join(' – ');
+        const bullets = (exp.bullets || []).filter(b => b.trim());
+        inner += `
+          <div class="rs-entry${exp.breakBefore ? ' rs-entry-break' : ''}">
+            <div class="rs-entry-row">
+              <span class="rs-entry-primary">${esc(exp.title || 'Role Title')}</span>
+              <span class="rs-entry-meta">${esc(dates)}</span>
+            </div>
+            <div class="rs-entry-row">
+              <span class="rs-entry-secondary">${esc(exp.company || 'Organization')}</span>
+              <span class="rs-entry-meta">${esc(exp.location || '')}</span>
+            </div>
+            ${bullets.length ? `<ul class="rs-bullets">${bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+          </div>`;
+      }
+      return `<section class="rs-section"><h2 class="rs-sec-title">${title}</h2>${inner}</section>`;
+    }
+
+    if (secKey === 'education' && state.education.length) {
+      let inner = '';
+      for (const edu of state.education) {
+        const degLine = [edu.degree, edu.field].filter(Boolean).join(' in ');
+        const extras = [];
+        if (edu.showGpa && edu.gpa) extras.push(`GPA: ${edu.gpa}`);
+        if (edu.honors) extras.push(edu.honors);
+        inner += `
+          <div class="rs-entry">
+            <div class="rs-entry-row">
+              <span class="rs-entry-primary">${esc(edu.institution || 'Institution')}</span>
+              <span class="rs-entry-meta">${esc(edu.gradDate || '')}</span>
+            </div>
+            <div class="rs-entry-row">
+              <span class="rs-entry-secondary">${esc(degLine)}${extras.length ? ' &mdash; ' + esc(extras.join(' | ')) : ''}</span>
+              <span class="rs-entry-meta">${esc(edu.location || '')}</span>
+            </div>
+            ${edu.coursework ? `<div style="margin-top:2pt;font-size:0.95em;"><strong>Relevant Coursework:</strong> ${esc(edu.coursework)}</div>` : ''}
+          </div>`;
+      }
+      return `<section class="rs-section"><h2 class="rs-sec-title">${title}</h2>${inner}</section>`;
+    }
+
+    if (secKey === 'skills' && state.skills.length) {
+      const valid = state.skills.filter(s => s.category.trim() || s.items.trim());
+      if (!valid.length) return '';
+      const inner = valid.map(sk => `<p class="rs-skill-line">${sk.category.trim() ? `<strong>${esc(sk.category.trim())}:</strong> ` : ''}${esc(sk.items.trim())}</p>`).join('');
+      return `<section class="rs-section"><h2 class="rs-sec-title">${title}</h2><div class="rs-skills-list">${inner}</div></section>`;
+    }
+
+    if (secKey === 'projects' && state.projects.length) {
+      let inner = '';
+      for (const prj of state.projects) {
+        const bullets = (prj.bullets || []).filter(b => b.trim());
+        const urlRendered = prj.url ? renderContactToken(prj.url, 'url') : '';
+        const subParts = [esc(prj.role), esc(prj.tech), urlRendered].filter(Boolean);
+        inner += `
+          <div class="rs-entry${prj.breakBefore ? ' rs-entry-break' : ''}">
+            <div class="rs-entry-row">
+              <span class="rs-entry-primary">${esc(prj.name || 'Project Name')}</span>
+              <span class="rs-entry-meta">${esc(prj.date || '')}</span>
+            </div>
+            ${subParts.length ? `<div class="rs-entry-secondary">${subParts.join(' | ')}</div>` : ''}
+            ${bullets.length ? `<ul class="rs-bullets">${bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+          </div>`;
+      }
+      return `<section class="rs-section"><h2 class="rs-sec-title">${title}</h2>${inner}</section>`;
+    }
+
+    if (secKey === 'publications' && state.publications.length) {
+      let inner = '';
+      for (const pub of state.publications) {
+        let authorsHtml = esc(pub.authors || '');
+        const targetName = (pub.boldAuthor || h.fullName || '').trim();
+        if (pub.boldMe && targetName) {
+          const safeTarget = esc(targetName).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          authorsHtml = authorsHtml.replace(new RegExp(safeTarget, 'gi'), m => `<strong>${m}</strong>`);
+        }
+        const doiHtml = pub.doi ? `DOI/URL: ${renderContactToken(pub.doi, 'doi')}` : '';
+        const parts = [
+          authorsHtml,
+          pub.year ? `(${esc(pub.year)})` : '',
+          pub.title ? `"${esc(pub.title)}"` : '',
+          pub.venue ? `<em>${esc(pub.venue)}</em>` : '',
+          pub.type ? `[${esc(pub.type)}]` : '',
+          pub.details ? esc(pub.details) : '',
+          doiHtml
+        ].filter(Boolean);
+        inner += `<div class="rs-pub-item">${parts.join('. ')}.</div>`;
+      }
+      return `<section class="rs-section"><h2 class="rs-sec-title">${title}</h2>${inner}</section>`;
+    }
+
+    if (secKey === 'patents' && state.patents.length) {
+      let inner = '';
+      for (const pat of state.patents) {
+        const meta = [pat.number, pat.status, pat.date].filter(Boolean).map(esc).join(' &bull; ');
+        inner += `
+          <div class="rs-entry">
+            <div class="rs-entry-row">
+              <span class="rs-entry-primary">${esc(pat.title || 'Patent Title')}</span>
+              <span class="rs-entry-meta">${meta}</span>
+            </div>
+            ${pat.inventors ? `<div class="rs-entry-secondary">Inventors: ${esc(pat.inventors)}</div>` : ''}
+          </div>`;
+      }
+      return `<section class="rs-section"><h2 class="rs-sec-title">${title}</h2>${inner}</section>`;
+    }
+
+    if (secKey === 'certifications' && state.certifications.length) {
+      let inner = '';
+      for (const c of state.certifications) {
+        const dates = [c.issueDate, c.expDate ? `Expires: ${c.expDate}` : ''].filter(Boolean).join(' | ');
+        inner += `
+          <div class="rs-entry" style="margin-bottom:4pt;">
+            <div class="rs-entry-row">
+              <span><strong>${esc(c.name || 'Certification')}</strong>${c.issuer ? ` &mdash; ${esc(c.issuer)}` : ''}${c.credential ? ` (ID: ${esc(c.credential)})` : ''}</span>
+              <span class="rs-entry-meta">${esc(dates)}</span>
+            </div>
+          </div>`;
+      }
+      return `<section class="rs-section"><h2 class="rs-sec-title">${title}</h2>${inner}</section>`;
+    }
+
+    if (secKey === 'awards' && state.awards.length) {
+      let inner = '';
+      for (const aw of state.awards) {
+        inner += `
+          <div class="rs-entry" style="margin-bottom:4pt;">
+            <div class="rs-entry-row">
+              <span><strong>${esc(aw.title || 'Award')}</strong>${aw.issuer ? ` &mdash; ${esc(aw.issuer)}` : ''}</span>
+              <span class="rs-entry-meta">${esc(aw.date || '')}</span>
+            </div>
+            ${aw.description ? `<div style="font-size:0.95em;">${esc(aw.description)}</div>` : ''}
+          </div>`;
+      }
+      return `<section class="rs-section"><h2 class="rs-sec-title">${title}</h2>${inner}</section>`;
+    }
+
+    if (secKey === 'leadership' && state.leadership.length) {
+      let inner = '';
+      for (const ld of state.leadership) {
+        const bullets = (ld.bullets || []).filter(b => b.trim());
+        inner += `
+          <div class="rs-entry${ld.breakBefore ? ' rs-entry-break' : ''}">
+            <div class="rs-entry-row">
+              <span class="rs-entry-primary">${esc(ld.role || 'Role')}${ld.organization ? `, ${esc(ld.organization)}` : ''}</span>
+              <span class="rs-entry-meta">${esc(ld.dateRange || '')}</span>
+            </div>
+            ${ld.location ? `<div class="rs-entry-secondary">${esc(ld.location)}</div>` : ''}
+            ${bullets.length ? `<ul class="rs-bullets">${bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+          </div>`;
+      }
+      return `<section class="rs-section"><h2 class="rs-sec-title">${title}</h2>${inner}</section>`;
+    }
+
+    if (secKey === 'languages' && state.languages.length) {
+      const items = state.languages.filter(l => l.name.trim()).map(l => `${esc(l.name)} (${esc(l.proficiency)})`);
+      if (!items.length) return '';
+      return `<section class="rs-section"><h2 class="rs-sec-title">${title}</h2><p class="rs-skill-line">${items.join(' &bull; ')}</p></section>`;
+    }
+
+    if (secKey === 'references') {
+      if (state.references.mode === 'upon_request') {
+        return `<section class="rs-section"><h2 class="rs-sec-title">${title}</h2><p class="rs-skill-line">Available upon request.</p></section>`;
+      }
+      if (!state.references.items.length) return '';
+      const inner = state.references.items.map(r => {
+        const emailHtml = r.email ? renderContactToken(r.email, 'email') : '';
+        const line = [esc(r.role), esc(r.org), emailHtml, esc(r.phone)].filter(Boolean).join(' | ');
+        return `<div class="rs-entry" style="margin-bottom:4pt;"><strong>${esc(r.name || 'Reference')}</strong>${line ? ` &mdash; ${line}` : ''}</div>`;
+      }).join('');
+      return `<section class="rs-section"><h2 class="rs-sec-title">${title}</h2>${inner}</section>`;
+    }
+
+    return '';
+  }
+
+  function renderResumeSheet() {
+    const paperClass = state.settings.paperSize === 'letter' ? 'paper-letter' : '';
+    const sheetClass = `resume-sheet tpl-${state.settings.template} density-${state.settings.density} ${paperClass}`;
+    const measureHost = document.getElementById('measure-host');
+    const stackEl = document.getElementById('resume-pages-stack');
+
+    // Measure header + all sections offscreen with exact paper width & typography
+    const probe = createPaperPageNode(sheetClass);
+    probe.innerHTML = buildHeaderHtml();
+    const sectionNodes = [];
+    for (const secKey of state.sectionOrder) {
+      if (!state.enabled[secKey]) continue;
+      const html = buildResumeSectionHtml(secKey);
+      if (!html) continue;
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html;
+      const secEl = tmp.firstElementChild;
+      if (!secEl) continue;
+      probe.appendChild(secEl);
+      sectionNodes.push({ secKey, el: secEl, forceBreak: !!state.breakBefore[secKey] });
+    }
+    measureHost.innerHTML = '';
+    measureHost.appendChild(probe);
+
+    const maxH = getContentHeightPx();
+    const keepWhole = state.settings.keepSectionsTogether !== false;
+    const pages = [];
+    let currentPage = createPaperPageNode(sheetClass);
+    let usedH = 0;
+
+    // Place header on Page 1
+    const headerEl = probe.querySelector('header.rs-header');
+    if (headerEl) {
+      const hHeight = elementOuterHeight(headerEl);
+      currentPage.appendChild(headerEl.cloneNode(true));
+      usedH += hHeight;
+    }
+
+    const startNewPage = () => {
+      pages.push(currentPage);
+      currentPage = createPaperPageNode(sheetClass);
+      usedH = 0;
+    };
+
+    for (const { el, forceBreak } of sectionNodes) {
+      const secH = elementOuterHeight(el);
+      const hasEntryBreak = !!el.querySelector('.rs-entry-break');
+
+      if (forceBreak && currentPage.children.length > 0) {
+        startNewPage();
+      }
+
+      // Fits cleanly on current page with no internal entry break
+      if (!hasEntryBreak && usedH + secH <= maxH) {
+        currentPage.appendChild(el.cloneNode(true));
+        usedH += secH;
+        continue;
+      }
+
+      // Whole-section keep-together mode (default ON): move entire section to next page
+      if (keepWhole && !hasEntryBreak && currentPage.children.length > 0 && secH <= maxH) {
+        startNewPage();
+        currentPage.appendChild(el.cloneNode(true));
+        usedH += secH;
+        continue;
+      }
+
+      // Split cleanly at entry boundaries (used when keepWhole is OFF, entry has manual break, or section > 1 full page)
+      const heading = el.querySelector(':scope > .rs-sec-title');
+      const items = [...el.children].filter(c => c !== heading);
+      if (items.length === 0) {
+        if (currentPage.children.length > 0 && usedH + secH > maxH) startNewPage();
+        currentPage.appendChild(el.cloneNode(true));
+        usedH += secH;
+        continue;
+      }
+
+      const headingH = heading ? elementOuterHeight(heading) : 0;
+      let targetSec = null;
+
+      items.forEach((item, idx) => {
+        const itemH = elementOuterHeight(item);
+        const manualItemBreak = item.classList.contains('rs-entry-break') && idx > 0;
+        const needed = (targetSec ? itemH : (headingH + itemH));
+
+        if (manualItemBreak && currentPage.children.length > 0) {
+          startNewPage();
+          targetSec = null;
+        } else if (usedH + needed > maxH && currentPage.children.length > 0) {
+          startNewPage();
+          targetSec = null;
+        }
+
+        if (!targetSec) {
+          targetSec = document.createElement('section');
+          targetSec.className = 'rs-section';
+          if (heading && idx === 0) {
+            targetSec.appendChild(heading.cloneNode(true));
+            usedH += headingH;
+          } else if (heading && idx > 0) {
+            const cont = heading.cloneNode(true);
+            cont.textContent = `${heading.textContent} (cont.)`;
+            targetSec.appendChild(cont);
+            usedH += headingH;
+          }
+          currentPage.appendChild(targetSec);
+        }
+
+        const cloned = item.cloneNode(true);
+        cloned.classList.remove('rs-entry-break');
+        targetSec.appendChild(cloned);
+        usedH += itemH;
+      });
+    }
+
+    pages.push(currentPage);
+    measureHost.innerHTML = '';
+    renderedResumePages = pages.length;
+
+    finalizePagesStack(stackEl, pages, 'Resume');
+    applyZoom();
+    updateAuditsAndMetrics();
+  }
+
+  /* ========================================================================
+     RENDER COVER LETTER PAPER SHEET
+     ======================================================================== */
+  function renderCoverSheet() {
+    const paperClass = state.settings.paperSize === 'letter' ? 'paper-letter' : '';
+    const sheetClass = `cover-sheet tpl-${state.settings.template} density-${state.settings.density} ${paperClass}`;
+    const measureHost = document.getElementById('measure-host');
+    const stackEl = document.getElementById('cover-pages-stack');
+    const cl = state.coverLetter;
+    const h = state.header;
+
+    const recipientLines = [
+      cl.recipientName,
+      cl.recipientTitle,
+      cl.company,
+      ...(cl.recipientAddress || '').split('\n')
+    ].map(s => (s || '').trim()).filter(Boolean);
+
+    const probe = createPaperPageNode(sheetClass);
+    probe.innerHTML = `
+      ${buildHeaderHtml()}
+      ${cl.date ? `<div class="cl-date">${esc(cl.date)}</div>` : ''}
+      ${recipientLines.length ? `<div class="cl-recipient">${recipientLines.map(esc).join('<br>')}</div>` : ''}
+      ${cl.salutation ? `<div class="cl-salutation">${esc(cl.salutation)}</div>` : ''}
+      ${cl.opening ? `<p class="cl-paragraph">${esc(cl.opening)}</p>` : ''}
+      ${cl.body ? `<p class="cl-paragraph">${esc(cl.body)}</p>` : ''}
+      ${cl.closing ? `<p class="cl-paragraph">${esc(cl.closing)}</p>` : ''}
+      <div class="cl-signoff">
+        <div>${esc(cl.signOff || 'Sincerely,')}</div>
+        <div class="cl-sign-name">${esc(h.fullName || 'Your Full Name')}</div>
+        ${h.showHeadline && h.headline ? `<div class="cl-sign-role">${esc(h.headline)}</div>` : ''}
+      </div>
+    `;
+    measureHost.innerHTML = '';
+    measureHost.appendChild(probe);
+
+    const maxH = getContentHeightPx();
+    const pages = [];
+    let currentPage = createPaperPageNode(sheetClass);
+    let usedH = 0;
+
+    [...probe.children].forEach(child => {
+      const ch = elementOuterHeight(child);
+      if (usedH + ch > maxH && currentPage.children.length > 0) {
+        pages.push(currentPage);
+        currentPage = createPaperPageNode(sheetClass);
+        usedH = 0;
+      }
+      currentPage.appendChild(child.cloneNode(true));
+      usedH += ch;
+    });
+    pages.push(currentPage);
+    measureHost.innerHTML = '';
+
+    finalizePagesStack(stackEl, pages, 'Cover Letter');
+    const clWords = wordCount([cl.opening, cl.body, cl.closing].join(' '));
+    document.getElementById('cl-status-words').textContent = `${clWords} words`;
+    document.getElementById('cl-status-paper').textContent = getPaperDimsMm().label;
+    applyZoomFor('cover-pages-stack', 'cl-zoom-wrapper', 'cover-preview-pane');
+  }
+
+  /* ========================================================================
+     ATS X-RAY AUDITOR, PLAIN-TEXT EXTRACTOR & KEYWORD MATCHER
+     ======================================================================== */
+  function extractPlainText() {
+    const h = state.header;
+    const lines = [];
+    lines.push((h.fullName || 'YOUR FULL NAME').toUpperCase());
+    if (h.showHeadline && h.headline) lines.push(h.headline);
+    const contacts = [h.location, h.phone, h.email, h.linkedin, h.github, h.scholar].filter(Boolean);
+    if (contacts.length) lines.push(contacts.join(' | '));
+    lines.push('');
+
+    for (const secKey of state.sectionOrder) {
+      if (!state.enabled[secKey]) continue;
+      const heading = getSectionTitle(secKey).toUpperCase();
+
+      if (state.customSections[secKey]) {
+        const cs = state.customSections[secKey];
+        lines.push(heading);
+        if (cs.type === 'text' && cs.text.trim()) lines.push(cs.text.trim());
+        else if (cs.type === 'keyval') cs.items.forEach(it => { if (it.label || it.value) lines.push(`${it.label ? it.label + ': ' : ''}${it.value}`); });
+        else if (cs.type === 'compact') cs.items.forEach(it => lines.push(`${it.title}${it.detail ? ' — ' + it.detail : ''}${it.date ? ' (' + it.date + ')' : ''}`));
+        else if (cs.type === 'entries') cs.items.forEach(it => {
+          lines.push(`${it.title}${it.subtitle ? ' | ' + it.subtitle : ''}${it.date ? ' (' + it.date + ')' : ''}`);
+          (it.bullets || []).filter(Boolean).forEach(b => lines.push(`  * ${b}`));
+        });
+        lines.push('');
+        continue;
+      }
+
+      if (secKey === 'summary' && state.summary.trim()) {
+        lines.push(heading, state.summary.trim(), '');
+      } else if (secKey === 'experience' && state.experience.length) {
+        lines.push(heading);
+        for (const e of state.experience) {
+          const d = [e.startDate, e.present ? 'Present' : e.endDate].filter(Boolean).join(' - ');
+          lines.push(`${e.title} | ${e.company}${e.location ? ' | ' + e.location : ''} (${d})`);
+          for (const b of (e.bullets || []).filter(Boolean)) lines.push(`  * ${b}`);
+        }
+        lines.push('');
+      } else if (secKey === 'education' && state.education.length) {
+        lines.push(heading);
+        for (const ed of state.education) {
+          lines.push(`${ed.institution} — ${ed.degree} in ${ed.field} (${ed.gradDate})`);
+          if (ed.showGpa && ed.gpa) lines.push(`  GPA: ${ed.gpa}${ed.honors ? ' | ' + ed.honors : ''}`);
+          if (ed.coursework) lines.push(`  Coursework: ${ed.coursework}`);
+        }
+        lines.push('');
+      } else if (secKey === 'skills' && state.skills.length) {
+        lines.push(heading);
+        for (const s of state.skills) {
+          if (s.category || s.items) lines.push(`${s.category ? s.category + ': ' : ''}${s.items}`);
+        }
+        lines.push('');
+      } else if (secKey === 'projects' && state.projects.length) {
+        lines.push(heading);
+        for (const p of state.projects) {
+          lines.push(`${p.name}${p.role ? ' — ' + p.role : ''}${p.date ? ' (' + p.date + ')' : ''}`);
+          if (p.tech) lines.push(`  Stack: ${p.tech}`);
+          for (const b of (p.bullets || []).filter(Boolean)) lines.push(`  * ${b}`);
+        }
+        lines.push('');
+      } else if (secKey === 'publications' && state.publications.length) {
+        lines.push(heading);
+        for (const pub of state.publications) {
+          lines.push(`${pub.authors} (${pub.year}). "${pub.title}". ${pub.venue}. ${pub.doi || ''}`.trim());
+        }
+        lines.push('');
+      } else if (secKey === 'patents' && state.patents.length) {
+        lines.push(heading);
+        for (const pat of state.patents) lines.push(`${pat.title} (${pat.number}, ${pat.status}, ${pat.date})`);
+        lines.push('');
+      } else if (secKey === 'certifications' && state.certifications.length) {
+        lines.push(heading);
+        for (const c of state.certifications) lines.push(`${c.name} — ${c.issuer} (${c.issueDate}${c.credential ? ', ID: ' + c.credential : ''})`);
+        lines.push('');
+      } else if (secKey === 'awards' && state.awards.length) {
+        lines.push(heading);
+        for (const a of state.awards) lines.push(`${a.title} — ${a.issuer} (${a.date})`);
+        lines.push('');
+      } else if (secKey === 'leadership' && state.leadership.length) {
+        lines.push(heading);
+        for (const l of state.leadership) {
+          lines.push(`${l.role}, ${l.organization} (${l.dateRange})`);
+          for (const b of (l.bullets || []).filter(Boolean)) lines.push(`  * ${b}`);
+        }
+        lines.push('');
+      } else if (secKey === 'languages' && state.languages.length) {
+        lines.push(heading, state.languages.map(l => `${l.name} (${l.proficiency})`).join(', '), '');
+      } else if (secKey === 'references') {
+        lines.push(heading);
+        if (state.references.mode === 'upon_request') lines.push('Available upon request.', '');
+        else {
+          for (const r of state.references.items) {
+            const extra = [r.email, r.phone].filter(Boolean).join(' | ');
+            lines.push(`${r.name} — ${r.role}, ${r.org}${extra ? ' (' + extra + ')' : ''}`);
+          }
+          lines.push('');
+        }
+      }
+    }
+    return lines.join('\n').trim();
+  }
+
+  function estimatePages() {
+    return renderedResumePages || 1;
+  }
+
+  function runAtsAudit() {
+    const findings = [];
+    let score = 100;
+    const h = state.header;
+
+    if (!h.fullName.trim()) { score -= 12; findings.push({ level: 'fail', text: 'Missing Full Name in Header.' }); }
+    if (!h.email.trim()) { score -= 10; findings.push({ level: 'fail', text: 'Missing Email address in Header.' }); }
+    if (!h.phone.trim()) { score -= 6; findings.push({ level: 'warn', text: 'Missing Phone number in Header.' }); }
+    if (!h.location.trim()) { score -= 4; findings.push({ level: 'warn', text: 'Missing City/Country location (recommended for recruiter filtering).' }); }
+    if (h.email.trim() && h.phone.trim() && h.fullName.trim()) {
+      findings.push({ level: 'pass', text: 'Contact header is complete and formatted in linear text (no tables/icons).' });
+    }
+
+    if (state.enabled.summary) {
+      const sw = wordCount(state.summary);
+      if (sw === 0) { score -= 6; findings.push({ level: 'warn', text: 'Professional Summary is enabled but empty.' }); }
+      else if (sw > 85) { score -= 6; findings.push({ level: 'warn', text: `Summary is ${sw} words (>4 lines). Trim to 40–75 words for faster recruiter scan.` }); }
+      else findings.push({ level: 'pass', text: `Summary length (${sw} words) is concise and ATS-optimal.` });
+    }
+
+    const allBullets = [
+      ...(state.enabled.experience ? state.experience.flatMap(e => e.bullets || []) : []),
+      ...(state.enabled.projects ? state.projects.flatMap(p => p.bullets || []) : []),
+      ...(state.enabled.leadership ? state.leadership.flatMap(l => l.bullets || []) : [])
+    ].filter(b => b.trim());
+
+    if (allBullets.length === 0) {
+      score -= 15;
+      findings.push({ level: 'fail', text: 'No experience or project bullet points found.' });
+    } else {
+      const withMetrics = allBullets.filter(b => /[\d%$€£¥+]/.test(b)).length;
+      if (withMetrics / allBullets.length < 0.5) {
+        score -= 10;
+        findings.push({ level: 'warn', text: `Only ${withMetrics}/${allBullets.length} bullets contain quantifiable metrics (%, $, counts). Aim for 60%+.` });
+      } else {
+        findings.push({ level: 'pass', text: `${withMetrics}/${allBullets.length} bullets include quantifiable impact metrics.` });
+      }
+
+      const weakCount = allBullets.filter(b => WEAK_PHRASES.some(w => b.trim().toLowerCase().startsWith(w))).length;
+      if (weakCount > 0) {
+        score -= Math.min(12, weakCount * 4);
+        findings.push({ level: 'warn', text: `${weakCount} bullet(s) begin with passive phrasing ("Responsible for", "Worked on").` });
+      } else {
+        findings.push({ level: 'pass', text: 'All bullets avoid weak passive openers.' });
+      }
+    }
+
+    if (state.enabled.skills) {
+      const skillCount = state.skills.filter(s => s.items.trim()).length;
+      if (skillCount === 0) { score -= 8; findings.push({ level: 'warn', text: 'Skills section is enabled but has no entries.' }); }
+      else findings.push({ level: 'pass', text: 'Skills are structured as plain-text Category: Items rows (no unreadable progress bars).' });
+    }
+
+    const pages = estimatePages();
+    const pageLabel = pages === 1
+      ? '1 page — Optimal 1-page fit'
+      : `${pages} pages — Multi-page layout (toggle "Keep sections whole" or use Compact density to tighten)`;
+    findings.push({ level: 'pass', text: pageLabel });
+
+    score = Math.max(0, Math.min(100, score));
+    return { score, findings, pages, pageLabel };
+  }
+
+  function runKeywordMatch(plainText) {
+    const jd = (state.jdText || '').trim();
+    const matchedEl = document.getElementById('jd-matched-chips');
+    const missingEl = document.getElementById('jd-missing-chips');
+    const pctEl = document.getElementById('jd-match-pct');
+    const cntEl = document.getElementById('jd-match-counts');
+
+    if (!jd) {
+      pctEl.textContent = '—';
+      cntEl.textContent = 'Paste a JD to analyze';
+      matchedEl.innerHTML = '<span style="font-size:12px;color:var(--text-muted);">No job description loaded.</span>';
+      missingEl.innerHTML = '';
+      return;
+    }
+
+    const tokenize = (txt) => txt
+      .toLowerCase()
+      .replace(/[^a-z0-9+#.\-/ ]+/g, ' ')
+      .split(/\s+/)
+      .map(t => t.replace(/^[.\-/]+|[.\-/]+$/g, ''))
+      .filter(t => t.length >= 2 && !STOP_WORDS.has(t) && !/^\d+$/.test(t));
+
+    const freq = new Map();
+    for (const tok of tokenize(jd)) freq.set(tok, (freq.get(tok) || 0) + 1);
+
+    const rawWords = jd.toLowerCase().replace(/[^a-z0-9+# ]+/g, ' ').split(/\s+/).filter(Boolean);
+    for (let i = 0; i < rawWords.length - 1; i++) {
+      const a = rawWords[i], b = rawWords[i + 1];
+      if (!STOP_WORDS.has(a) && !STOP_WORDS.has(b) && a.length > 2 && b.length > 2) {
+        const bg = `${a} ${b}`;
+        freq.set(bg, (freq.get(bg) || 0) + 0.8);
+      }
+    }
+
+    const topKeywords = [...freq.entries()].sort((a, b) => b[1] - a[1]).map(e => e[0]).slice(0, 28);
+    const resumeLower = plainText.toLowerCase();
+    const matched = [];
+    const missing = [];
+    for (const kw of topKeywords) {
+      if (resumeLower.includes(kw)) matched.push(kw);
+      else missing.push(kw);
+    }
+
+    const pct = topKeywords.length ? Math.round((matched.length / topKeywords.length) * 100) : 0;
+    pctEl.textContent = `${pct}%`;
+    cntEl.textContent = `${matched.length} of ${topKeywords.length} key terms matched`;
+    matchedEl.innerHTML = matched.length
+      ? matched.map(k => `<span class="kw-chip matched">${esc(k)}</span>`).join('')
+      : '<span style="font-size:12px;color:var(--text-muted);">No matches yet.</span>';
+    missingEl.innerHTML = missing.length
+      ? missing.map(k => `<span class="kw-chip missing">${esc(k)}</span>`).join('')
+      : '<span style="font-size:12px;color:var(--success);">All top JD keywords matched!</span>';
+  }
+
+  function updateAuditsAndMetrics() {
+    const plain = extractPlainText();
+    const audit = runAtsAudit();
+    const wc = wordCount(plain);
+    const dims = getPaperDimsMm();
+
+    document.getElementById('status-paper-label').textContent = dims.label;
+    document.getElementById('status-page-est').textContent = `${audit.pages} ${audit.pages === 1 ? 'page' : 'pages'}`;
+    document.getElementById('status-ats-score').textContent = `ATS Score: ${audit.score}/100`;
+
+    document.getElementById('xray-score-num').textContent = audit.score;
+    const ring = document.getElementById('xray-score-ring');
+    ring.className = `score-pill-lg ${audit.score >= 85 ? '' : audit.score >= 65 ? 'warn' : 'bad'}`;
+    document.getElementById('xray-score-verdict').textContent =
+      audit.score >= 85 ? 'Excellent ATS Compatibility' : audit.score >= 65 ? 'Good — Minor Optimizations Suggested' : 'Needs Attention for ATS Parsing';
+    document.getElementById('xray-page-badge').textContent = `${audit.pages} ${audit.pages === 1 ? 'page' : 'pages'}`;
+    document.getElementById('xray-audit-list').innerHTML = audit.findings.map(f => `
+      <div class="audit-item">
+        <span class="audit-badge ${f.level}">${f.level}</span>
+        <span>${esc(f.text)}</span>
+      </div>`).join('');
+    document.getElementById('xray-plaintext').textContent = plain;
+    runKeywordMatch(plain);
+
+    document.getElementById('pg-est-pages').textContent = `${audit.pages} ${audit.pages === 1 ? 'page' : 'pages'}`;
+    document.getElementById('pg-word-count').textContent = `${wc} words`;
+    document.getElementById('pg-paper-dim').textContent = state.settings.paperSize === 'letter' ? 'US Letter' : 'A4';
+    document.getElementById('pg-ats-score').textContent = `${audit.score}/100`;
+    document.getElementById('pg-preflight-list').innerHTML = [
+      { level: 'pass', text: 'True Selectable Vector Text: Native DOM typography (zero rasterized images or canvas).' },
+      { level: 'pass', text: 'Single-Column Reading Order: Guaranteed linear extraction by Workday, Taleo, Greenhouse, and Lever.' },
+      { level: 'pass', text: state.header.clickableLinks ? 'PDF Links Active: Email & URLs are clickable in the exported PDF.' : 'Plain-Text Links Mode: All contact details & URLs render as plain text.' },
+      ...audit.findings.slice(0, 2)
+    ].map(f => `
+      <div class="audit-item">
+        <span class="audit-badge ${f.level}">${f.level}</span>
+        <span>${esc(f.text)}</span>
+      </div>`).join('');
+  }
+
+  /* ========================================================================
+     EDITOR PANE BUILDER (WITH DRAG-AND-DROP, PAGE-BREAK TOGGLES & CUSTOM SECTIONS)
+     ======================================================================== */
+  function renderEntryControls(secKey, id, i, total, hasBreakToggle = false, isBreak = false) {
+    return `
+      <div class="entry-card-controls">
+        ${hasBreakToggle ? `<button type="button" class="mini-btn ${isBreak ? 'active' : ''}" data-entry-break="${secKey}" data-id="${id}" title="Start this entry on a new page">&crarr; Page</button>` : ''}
+        <button type="button" class="mini-btn" data-move-item="${secKey}" data-idx="${i}" data-dir="-1" ${i === 0 ? 'disabled' : ''} title="Move up">&uarr;</button>
+        <button type="button" class="mini-btn" data-move-item="${secKey}" data-idx="${i}" data-dir="1" ${i === total - 1 ? 'disabled' : ''} title="Move down">&darr;</button>
+        <button type="button" class="mini-btn danger" data-del-item="${secKey}" data-id="${id}">Delete</button>
+      </div>`;
+  }
+
+  function renderBulletsEditor(secKey, entryId, bullets) {
+    return `
+      <div class="form-field full">
+        <label class="field-label">Impact Bullet Points</label>
+        <div class="bullets-wrap">
+          ${(bullets || []).map((b, bi) => {
+            const hint = analyzeBullet(b);
+            return `
+              <div class="bullet-row">
+                <span class="bullet-dot">&bull;</span>
+                <div class="bullet-input-col">
+                  <input class="adw-input" data-bullet="${secKey}" data-id="${entryId}" data-bidx="${bi}" value="${esc(b)}" placeholder="Action Verb + Task + Quantifiable Metric">
+                  <span class="ats-hint ${hint.status}">${esc(hint.msg)}</span>
+                </div>
+                <button type="button" class="mini-btn danger" data-del-bullet="${secKey}" data-id="${entryId}" data-bidx="${bi}" title="Remove bullet">&times;</button>
+              </div>`;
+          }).join('')}
+        </div>
+        <button type="button" class="add-row-btn" data-add-bullet="${secKey}" data-id="${entryId}">+ Add Impact Bullet</button>
+      </div>`;
+  }
+
+  function renderEditor() {
+    const pane = document.getElementById('editor-pane');
+    const h = state.header;
+
+    let html = `
+      <div class="adw-section-card ${state.openSections.header ? 'open' : ''}" data-sec="header">
+        <div class="adw-section-header" data-toggle-open="header">
+          <div class="sec-title-wrap">
+            <svg class="sec-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            <span class="sec-name">Header &amp; Contact Info</span>
+            <span class="sec-count-badge">Always Active</span>
+          </div>
+          <div class="sec-actions" data-stop-prop="1">
+            <label class="inline-check" title="Toggle clickable mailto/https links in the exported PDF">
+              <input type="checkbox" data-bind-bool="header.clickableLinks" ${h.clickableLinks ? 'checked' : ''}>
+              <span style="font-size:11px;font-weight:600;">Clickable Links</span>
+            </label>
+          </div>
+        </div>
+        <div class="adw-section-body">
+          <div class="form-grid">
+            <div class="form-field full">
+              <label class="field-label">Full Name</label>
+              <input class="adw-input" data-bind="header.fullName" value="${esc(h.fullName)}" placeholder="e.g. Alex Rivera">
+            </div>
+            <div class="form-field full">
+              <label class="field-label">
+                <span>Target Title / Headline</span>
+                <label class="inline-check"><input type="checkbox" data-bind-bool="header.showHeadline" ${h.showHeadline ? 'checked' : ''}> Show</label>
+              </label>
+              <input class="adw-input" data-bind="header.headline" value="${esc(h.headline)}" placeholder="e.g. Senior Software Engineer">
+            </div>
+            <div class="form-field">
+              <label class="field-label">Email</label>
+              <input class="adw-input" data-bind="header.email" value="${esc(h.email)}" placeholder="name@example.com">
+            </div>
+            <div class="form-field">
+              <label class="field-label">Phone Number</label>
+              <input class="adw-input" data-bind="header.phone" value="${esc(h.phone)}" placeholder="+1 (555) 010-2030">
+            </div>
+            <div class="form-field full">
+              <label class="field-label">City &amp; Country (avoid full street address)</label>
+              <input class="adw-input" data-bind="header.location" value="${esc(h.location)}" placeholder="e.g. Toronto, Canada">
+            </div>
+            <div class="form-field">
+              <label class="field-label">LinkedIn URL</label>
+              <input class="adw-input" data-bind="header.linkedin" value="${esc(h.linkedin)}" placeholder="linkedin.com/in/username">
+            </div>
+            <div class="form-field">
+              <label class="field-label">GitHub / Portfolio URL</label>
+              <input class="adw-input" data-bind="header.github" value="${esc(h.github)}" placeholder="github.com/username">
+            </div>
+            <div class="form-field full">
+              <label class="field-label">Google Scholar / ORCID ID (Optional / Academic CV)</label>
+              <input class="adw-input" data-bind="header.scholar" value="${esc(h.scholar)}" placeholder="ORCID: 0000-0000-0000-0000">
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    state.sectionOrder.forEach((secKey, idx) => {
+      const isCustom = !!state.customSections[secKey];
+      const isOn = !!state.enabled[secKey];
+      const isOpen = !!state.openSections[secKey];
+      const hasBreak = !!state.breakBefore[secKey];
+      let count = null;
+      if (isCustom) {
+        if (state.customSections[secKey].type !== 'text') count = state.customSections[secKey].items.length;
+      } else if (Array.isArray(state[secKey])) {
+        count = state[secKey].length;
+      }
+
+      html += `
+        <div class="adw-section-card ${isOpen ? 'open' : ''} ${isOn ? '' : 'is-disabled'}" data-sec="${secKey}" data-draggable-sec="${secKey}">
+          <div class="adw-section-header" data-toggle-open="${secKey}">
+            <div class="sec-title-wrap">
+              <span class="drag-handle" draggable="true" data-drag-handle="${secKey}" data-stop-prop="1" title="Drag to reorder section">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
+                  <circle cx="5" cy="3" r="1.4"/><circle cx="11" cy="3" r="1.4"/>
+                  <circle cx="5" cy="8" r="1.4"/><circle cx="11" cy="8" r="1.4"/>
+                  <circle cx="5" cy="13" r="1.4"/><circle cx="11" cy="13" r="1.4"/>
+                </svg>
+              </span>
+              <svg class="sec-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              <span class="sec-name">${esc(getSectionMetaLabel(secKey))}</span>
+              ${count !== null ? `<span class="sec-count-badge">${count}</span>` : ''}
+            </div>
+            <div class="sec-actions" data-stop-prop="1">
+              <button type="button" class="page-break-btn ${hasBreak ? 'active' : ''}" data-sec-break="${secKey}" title="Push this entire section to start on a new page">&crarr; Page</button>
+              <button type="button" class="order-btn" data-move-sec="${secKey}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} title="Move section up">&uarr;</button>
+              <button type="button" class="order-btn" data-move-sec="${secKey}" data-dir="1" ${idx === state.sectionOrder.length - 1 ? 'disabled' : ''} title="Move section down">&darr;</button>
+              <label class="adw-switch" title="Include or exclude section">
+                <input type="checkbox" data-toggle-sec="${secKey}" ${isOn ? 'checked' : ''}>
+                <span class="adw-switch-track"></span>
+              </label>
+            </div>
+          </div>
+          <div class="adw-section-body">
+            <div class="sec-rename-row">
+              <label>Heading:</label>
+              <input class="adw-input" style="padding:5px 8px;font-size:12px;" data-sec-title="${secKey}" value="${esc(getSectionTitle(secKey))}" placeholder="Section Heading">
+              ${isCustom ? `<button type="button" class="mini-btn danger" data-del-custom-sec="${secKey}">Remove Section</button>` : ''}
+            </div>
+            ${isCustom ? renderCustomSectionFields(secKey) : renderSectionFields(secKey)}
+          </div>
+        </div>
+      `;
+    });
+
+    html += `
+      <div class="add-custom-sec-bar">
+        <button type="button" class="add-row-btn" id="btn-open-custom-sec">+ Add Custom Section (Any Type)</button>
+      </div>
+    `;
+
+    pane.innerHTML = html;
+  }
+
+  function renderCustomSectionFields(secKey) {
+    const cs = state.customSections[secKey];
+    if (cs.type === 'text') {
+      return `
+        <div class="form-field">
+          <label class="field-label">Section Content</label>
+          <textarea class="adw-textarea" data-custom-text="${secKey}" placeholder="Write any free-form text or statement...">${esc(cs.text || '')}</textarea>
+        </div>`;
+    }
+    if (cs.type === 'keyval') {
+      return cs.items.map((it, i) => `
+        <div class="entry-card">
+          <div class="entry-card-head">
+            <span class="entry-card-title">${esc(it.label || 'Category')}</span>
+            <div class="entry-card-controls">
+              <button type="button" class="mini-btn" data-move-custom="${secKey}" data-idx="${i}" data-dir="-1" ${i === 0 ? 'disabled' : ''}>&uarr;</button>
+              <button type="button" class="mini-btn" data-move-custom="${secKey}" data-idx="${i}" data-dir="1" ${i === cs.items.length - 1 ? 'disabled' : ''}>&darr;</button>
+              <button type="button" class="mini-btn danger" data-del-custom-item="${secKey}" data-id="${it.id}">Delete</button>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-field"><label class="field-label">Label / Category</label><input class="adw-input" data-custom-item="${secKey}" data-id="${it.id}" data-key="label" value="${esc(it.label)}"></div>
+            <div class="form-field"><label class="field-label">Items / Details</label><input class="adw-input" data-custom-item="${secKey}" data-id="${it.id}" data-key="value" value="${esc(it.value)}"></div>
+          </div>
+        </div>`).join('') + `<button type="button" class="add-row-btn" data-add-custom-item="${secKey}">+ Add Row</button>`;
+    }
+    if (cs.type === 'compact') {
+      return cs.items.map((it, i) => `
+        <div class="entry-card">
+          <div class="entry-card-head">
+            <span class="entry-card-title">${esc(it.title || 'Item')}</span>
+            <div class="entry-card-controls">
+              <button type="button" class="mini-btn" data-move-custom="${secKey}" data-idx="${i}" data-dir="-1" ${i === 0 ? 'disabled' : ''}>&uarr;</button>
+              <button type="button" class="mini-btn" data-move-custom="${secKey}" data-idx="${i}" data-dir="1" ${i === cs.items.length - 1 ? 'disabled' : ''}>&darr;</button>
+              <button type="button" class="mini-btn danger" data-del-custom-item="${secKey}" data-id="${it.id}">Delete</button>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-field"><label class="field-label">Title</label><input class="adw-input" data-custom-item="${secKey}" data-id="${it.id}" data-key="title" value="${esc(it.title)}"></div>
+            <div class="form-field"><label class="field-label">Date</label><input class="adw-input" data-custom-item="${secKey}" data-id="${it.id}" data-key="date" value="${esc(it.date)}"></div>
+            <div class="form-field full"><label class="field-label">Detail / Organization</label><input class="adw-input" data-custom-item="${secKey}" data-id="${it.id}" data-key="detail" value="${esc(it.detail)}"></div>
+          </div>
+        </div>`).join('') + `<button type="button" class="add-row-btn" data-add-custom-item="${secKey}">+ Add Row</button>`;
+    }
+    // entries
+    return cs.items.map((it, i) => `
+      <div class="entry-card">
+        <div class="entry-card-head">
+          <span class="entry-card-title">${esc(it.title || 'Entry')}</span>
+          <div class="entry-card-controls">
+            <button type="button" class="mini-btn ${it.breakBefore ? 'active' : ''}" data-custom-break="${secKey}" data-id="${it.id}" title="Start on new page">&crarr; Page</button>
+            <button type="button" class="mini-btn" data-move-custom="${secKey}" data-idx="${i}" data-dir="-1" ${i === 0 ? 'disabled' : ''}>&uarr;</button>
+            <button type="button" class="mini-btn" data-move-custom="${secKey}" data-idx="${i}" data-dir="1" ${i === cs.items.length - 1 ? 'disabled' : ''}>&darr;</button>
+            <button type="button" class="mini-btn danger" data-del-custom-item="${secKey}" data-id="${it.id}">Delete</button>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-field"><label class="field-label">Title</label><input class="adw-input" data-custom-item="${secKey}" data-id="${it.id}" data-key="title" value="${esc(it.title)}"></div>
+          <div class="form-field"><label class="field-label">Date / Range</label><input class="adw-input" data-custom-item="${secKey}" data-id="${it.id}" data-key="date" value="${esc(it.date)}"></div>
+          <div class="form-field"><label class="field-label">Subtitle / Organization</label><input class="adw-input" data-custom-item="${secKey}" data-id="${it.id}" data-key="subtitle" value="${esc(it.subtitle)}"></div>
+          <div class="form-field"><label class="field-label">Location</label><input class="adw-input" data-custom-item="${secKey}" data-id="${it.id}" data-key="location" value="${esc(it.location)}"></div>
+          <div class="form-field full">
+            <label class="field-label">Bullet Points</label>
+            <div class="bullets-wrap">
+              ${(it.bullets || []).map((b, bi) => `
+                <div class="bullet-row">
+                  <span class="bullet-dot">&bull;</span>
+                  <div class="bullet-input-col">
+                    <input class="adw-input" data-custom-bullet="${secKey}" data-id="${it.id}" data-bidx="${bi}" value="${esc(b)}" placeholder="Highlight key point or achievement...">
+                  </div>
+                  <button type="button" class="mini-btn danger" data-del-custom-bullet="${secKey}" data-id="${it.id}" data-bidx="${bi}">&times;</button>
+                </div>`).join('')}
+            </div>
+            <button type="button" class="add-row-btn" data-add-custom-bullet="${secKey}" data-id="${it.id}">+ Add Bullet</button>
+          </div>
+        </div>
+      </div>`).join('') + `<button type="button" class="add-row-btn" data-add-custom-item="${secKey}">+ Add Entry</button>`;
+  }
+
+  function renderSectionFields(secKey) {
+    if (secKey === 'summary') {
+      const wc = wordCount(state.summary);
+      return `
+        <div class="form-field">
+          <label class="field-label">
+            <span>2–4 Line Profile Summary</span>
+            <span style="color:${wc > 80 ? 'var(--warning)' : 'var(--text-muted)'};">${wc} words / ${state.summary.length} chars (rec: 40–75 words)</span>
+          </label>
+          <textarea class="adw-textarea" data-bind="summary" placeholder="Concise summary highlighting years of experience, core domain, and measurable impact...">${esc(state.summary)}</textarea>
+        </div>`;
+    }
+
+    if (secKey === 'experience') {
+      return state.experience.map((e, i) => `
+        <div class="entry-card">
+          <div class="entry-card-head">
+            <span class="entry-card-title">${esc(e.title || 'New Role')}${e.company ? ' @ ' + esc(e.company) : ''}</span>
+            ${renderEntryControls('experience', e.id, i, state.experience.length, true, !!e.breakBefore)}
+          </div>
+          <div class="form-grid">
+            <div class="form-field"><label class="field-label">Job Title</label><input class="adw-input" data-item="experience" data-id="${e.id}" data-key="title" value="${esc(e.title)}"></div>
+            <div class="form-field"><label class="field-label">Company / Organization</label><input class="adw-input" data-item="experience" data-id="${e.id}" data-key="company" value="${esc(e.company)}"></div>
+            <div class="form-field"><label class="field-label">Location</label><input class="adw-input" data-item="experience" data-id="${e.id}" data-key="location" value="${esc(e.location)}"></div>
+            <div class="form-field"><label class="field-label">Start Date</label><input class="adw-input" data-item="experience" data-id="${e.id}" data-key="startDate" value="${esc(e.startDate)}" placeholder="Mar 2022"></div>
+            <div class="form-field">
+              <label class="field-label">
+                <span>End Date</span>
+                <label class="inline-check"><input type="checkbox" data-item-bool="experience" data-id="${e.id}" data-key="present" ${e.present ? 'checked' : ''}> Present</label>
+              </label>
+              <input class="adw-input" data-item="experience" data-id="${e.id}" data-key="endDate" value="${esc(e.endDate)}" ${e.present ? 'disabled placeholder="Present"' : 'placeholder="Feb 2024"'}>
+            </div>
+            ${renderBulletsEditor('experience', e.id, e.bullets)}
+          </div>
+        </div>`).join('') + `<button type="button" class="add-row-btn" data-add-item="experience">+ Add Work Experience</button>`;
+    }
+
+    if (secKey === 'education') {
+      return state.education.map((ed, i) => `
+        <div class="entry-card">
+          <div class="entry-card-head">
+            <span class="entry-card-title">${esc(ed.degree || 'Degree')}${ed.institution ? ' — ' + esc(ed.institution) : ''}</span>
+            ${renderEntryControls('education', ed.id, i, state.education.length)}
+          </div>
+          <div class="form-grid">
+            <div class="form-field"><label class="field-label">Degree / Qualification</label><input class="adw-input" data-item="education" data-id="${ed.id}" data-key="degree" value="${esc(ed.degree)}"></div>
+            <div class="form-field"><label class="field-label">Field of Study</label><input class="adw-input" data-item="education" data-id="${ed.id}" data-key="field" value="${esc(ed.field)}"></div>
+            <div class="form-field"><label class="field-label">Institution Name</label><input class="adw-input" data-item="education" data-id="${ed.id}" data-key="institution" value="${esc(ed.institution)}"></div>
+            <div class="form-field"><label class="field-label">Location</label><input class="adw-input" data-item="education" data-id="${ed.id}" data-key="location" value="${esc(ed.location)}"></div>
+            <div class="form-field"><label class="field-label">Graduation Date (or Expected)</label><input class="adw-input" data-item="education" data-id="${ed.id}" data-key="gradDate" value="${esc(ed.gradDate)}"></div>
+            <div class="form-field">
+              <label class="field-label">
+                <span>GPA / CGPA</span>
+                <label class="inline-check"><input type="checkbox" data-item-bool="education" data-id="${ed.id}" data-key="showGpa" ${ed.showGpa ? 'checked' : ''}> Show</label>
+              </label>
+              <input class="adw-input" data-item="education" data-id="${ed.id}" data-key="gpa" value="${esc(ed.gpa)}" placeholder="e.g. 3.85 / 4.0">
+            </div>
+            <div class="form-field full"><label class="field-label">Honors / Distinctions</label><input class="adw-input" data-item="education" data-id="${ed.id}" data-key="honors" value="${esc(ed.honors)}"></div>
+            <div class="form-field full"><label class="field-label">Relevant Coursework (Optional)</label><input class="adw-input" data-item="education" data-id="${ed.id}" data-key="coursework" value="${esc(ed.coursework)}"></div>
+          </div>
+        </div>`).join('') + `<button type="button" class="add-row-btn" data-add-item="education">+ Add Education</button>`;
+    }
+
+    if (secKey === 'skills') {
+      return state.skills.map((sk, i) => `
+        <div class="entry-card">
+          <div class="entry-card-head">
+            <span class="entry-card-title">${esc(sk.category || 'Skill Category')}</span>
+            ${renderEntryControls('skills', sk.id, i, state.skills.length)}
+          </div>
+          <div class="form-grid">
+            <div class="form-field"><label class="field-label">Category</label><input class="adw-input" data-item="skills" data-id="${sk.id}" data-key="category" value="${esc(sk.category)}" placeholder="e.g. Languages"></div>
+            <div class="form-field"><label class="field-label">Skills (comma-separated)</label><input class="adw-input" data-item="skills" data-id="${sk.id}" data-key="items" value="${esc(sk.items)}" placeholder="Go, Python, SQL"></div>
+          </div>
+        </div>`).join('') + `<button type="button" class="add-row-btn" data-add-item="skills">+ Add Skill Category</button>`;
+    }
+
+    if (secKey === 'projects') {
+      return state.projects.map((p, i) => `
+        <div class="entry-card">
+          <div class="entry-card-head">
+            <span class="entry-card-title">${esc(p.name || 'New Project')}</span>
+            ${renderEntryControls('projects', p.id, i, state.projects.length, true, !!p.breakBefore)}
+          </div>
+          <div class="form-grid">
+            <div class="form-field"><label class="field-label">Project Name</label><input class="adw-input" data-item="projects" data-id="${p.id}" data-key="name" value="${esc(p.name)}"></div>
+            <div class="form-field"><label class="field-label">Role / Context</label><input class="adw-input" data-item="projects" data-id="${p.id}" data-key="role" value="${esc(p.role)}"></div>
+            <div class="form-field"><label class="field-label">Technologies / Tools</label><input class="adw-input" data-item="projects" data-id="${p.id}" data-key="tech" value="${esc(p.tech)}"></div>
+            <div class="form-field"><label class="field-label">Date / Duration</label><input class="adw-input" data-item="projects" data-id="${p.id}" data-key="date" value="${esc(p.date)}"></div>
+            <div class="form-field full"><label class="field-label">Project / Repo URL</label><input class="adw-input" data-item="projects" data-id="${p.id}" data-key="url" value="${esc(p.url)}"></div>
+            ${renderBulletsEditor('projects', p.id, p.bullets)}
+          </div>
+        </div>`).join('') + `<button type="button" class="add-row-btn" data-add-item="projects">+ Add Project</button>`;
+    }
+
+    if (secKey === 'publications') {
+      const types = ['Journal Article', 'Conference Paper', 'Preprint / arXiv', 'Book Chapter', 'Thesis'];
+      return state.publications.map((pub, i) => `
+        <div class="entry-card">
+          <div class="entry-card-head">
+            <span class="entry-card-title">${esc(pub.title || 'Publication')}</span>
+            ${renderEntryControls('publications', pub.id, i, state.publications.length)}
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="field-label">Type</label>
+              <select class="adw-select" data-item="publications" data-id="${pub.id}" data-key="type">
+                ${types.map(t => `<option value="${t}" ${pub.type === t ? 'selected' : ''}>${t}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-field"><label class="field-label">Year / Month</label><input class="adw-input" data-item="publications" data-id="${pub.id}" data-key="year" value="${esc(pub.year)}"></div>
+            <div class="form-field full"><label class="field-label">Paper Title</label><input class="adw-input" data-item="publications" data-id="${pub.id}" data-key="title" value="${esc(pub.title)}"></div>
+            <div class="form-field full">
+              <label class="field-label">
+                <span>Authors</span>
+                <label class="inline-check"><input type="checkbox" data-item-bool="publications" data-id="${pub.id}" data-key="boldMe" ${pub.boldMe ? 'checked' : ''}> Bold my name</label>
+              </label>
+              <input class="adw-input" data-item="publications" data-id="${pub.id}" data-key="authors" value="${esc(pub.authors)}">
+            </div>
+            <div class="form-field"><label class="field-label">Journal / Conference</label><input class="adw-input" data-item="publications" data-id="${pub.id}" data-key="venue" value="${esc(pub.venue)}"></div>
+            <div class="form-field"><label class="field-label">Volume / Issue / Pages</label><input class="adw-input" data-item="publications" data-id="${pub.id}" data-key="details" value="${esc(pub.details)}"></div>
+            <div class="form-field full"><label class="field-label">DOI or URL</label><input class="adw-input" data-item="publications" data-id="${pub.id}" data-key="doi" value="${esc(pub.doi)}"></div>
+          </div>
+        </div>`).join('') + `<button type="button" class="add-row-btn" data-add-item="publications">+ Add Publication</button>`;
+    }
+
+    if (secKey === 'patents') {
+      const statuses = ['Granted', 'Published', 'Pending'];
+      return state.patents.map((pat, i) => `
+        <div class="entry-card">
+          <div class="entry-card-head">
+            <span class="entry-card-title">${esc(pat.title || 'Patent')}</span>
+            ${renderEntryControls('patents', pat.id, i, state.patents.length)}
+          </div>
+          <div class="form-grid">
+            <div class="form-field full"><label class="field-label">Patent Title</label><input class="adw-input" data-item="patents" data-id="${pat.id}" data-key="title" value="${esc(pat.title)}"></div>
+            <div class="form-field"><label class="field-label">Patent / Application No.</label><input class="adw-input" data-item="patents" data-id="${pat.id}" data-key="number" value="${esc(pat.number)}"></div>
+            <div class="form-field">
+              <label class="field-label">Status</label>
+              <select class="adw-select" data-item="patents" data-id="${pat.id}" data-key="status">
+                ${statuses.map(s => `<option value="${s}" ${pat.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-field"><label class="field-label">Filing / Grant Date</label><input class="adw-input" data-item="patents" data-id="${pat.id}" data-key="date" value="${esc(pat.date)}"></div>
+            <div class="form-field"><label class="field-label">Inventors</label><input class="adw-input" data-item="patents" data-id="${pat.id}" data-key="inventors" value="${esc(pat.inventors)}"></div>
+          </div>
+        </div>`).join('') + `<button type="button" class="add-row-btn" data-add-item="patents">+ Add Patent</button>`;
+    }
+
+    if (secKey === 'certifications') {
+      return state.certifications.map((c, i) => `
+        <div class="entry-card">
+          <div class="entry-card-head">
+            <span class="entry-card-title">${esc(c.name || 'Certification')}</span>
+            ${renderEntryControls('certifications', c.id, i, state.certifications.length)}
+          </div>
+          <div class="form-grid">
+            <div class="form-field"><label class="field-label">Certification Name</label><input class="adw-input" data-item="certifications" data-id="${c.id}" data-key="name" value="${esc(c.name)}"></div>
+            <div class="form-field"><label class="field-label">Issuing Organization</label><input class="adw-input" data-item="certifications" data-id="${c.id}" data-key="issuer" value="${esc(c.issuer)}"></div>
+            <div class="form-field"><label class="field-label">Issue Date</label><input class="adw-input" data-item="certifications" data-id="${c.id}" data-key="issueDate" value="${esc(c.issueDate)}"></div>
+            <div class="form-field"><label class="field-label">Expiration (or No Expiration)</label><input class="adw-input" data-item="certifications" data-id="${c.id}" data-key="expDate" value="${esc(c.expDate)}"></div>
+            <div class="form-field full"><label class="field-label">Credential ID / URL</label><input class="adw-input" data-item="certifications" data-id="${c.id}" data-key="credential" value="${esc(c.credential)}"></div>
+          </div>
+        </div>`).join('') + `<button type="button" class="add-row-btn" data-add-item="certifications">+ Add Certification</button>`;
+    }
+
+    if (secKey === 'awards') {
+      return state.awards.map((a, i) => `
+        <div class="entry-card">
+          <div class="entry-card-head">
+            <span class="entry-card-title">${esc(a.title || 'Award')}</span>
+            ${renderEntryControls('awards', a.id, i, state.awards.length)}
+          </div>
+          <div class="form-grid">
+            <div class="form-field"><label class="field-label">Award Title</label><input class="adw-input" data-item="awards" data-id="${a.id}" data-key="title" value="${esc(a.title)}"></div>
+            <div class="form-field"><label class="field-label">Issuing Institution</label><input class="adw-input" data-item="awards" data-id="${a.id}" data-key="issuer" value="${esc(a.issuer)}"></div>
+            <div class="form-field"><label class="field-label">Date</label><input class="adw-input" data-item="awards" data-id="${a.id}" data-key="date" value="${esc(a.date)}"></div>
+            <div class="form-field full"><label class="field-label">1-Line Description</label><input class="adw-input" data-item="awards" data-id="${a.id}" data-key="description" value="${esc(a.description)}"></div>
+          </div>
+        </div>`).join('') + `<button type="button" class="add-row-btn" data-add-item="awards">+ Add Award</button>`;
+    }
+
+    if (secKey === 'leadership') {
+      return state.leadership.map((l, i) => `
+        <div class="entry-card">
+          <div class="entry-card-head">
+            <span class="entry-card-title">${esc(l.role || 'Role')}${l.organization ? ' @ ' + esc(l.organization) : ''}</span>
+            ${renderEntryControls('leadership', l.id, i, state.leadership.length, true, !!l.breakBefore)}
+          </div>
+          <div class="form-grid">
+            <div class="form-field"><label class="field-label">Role</label><input class="adw-input" data-item="leadership" data-id="${l.id}" data-key="role" value="${esc(l.role)}"></div>
+            <div class="form-field"><label class="field-label">Organization</label><input class="adw-input" data-item="leadership" data-id="${l.id}" data-key="organization" value="${esc(l.organization)}"></div>
+            <div class="form-field"><label class="field-label">Location</label><input class="adw-input" data-item="leadership" data-id="${l.id}" data-key="location" value="${esc(l.location)}"></div>
+            <div class="form-field"><label class="field-label">Date Range</label><input class="adw-input" data-item="leadership" data-id="${l.id}" data-key="dateRange" value="${esc(l.dateRange)}"></div>
+            ${renderBulletsEditor('leadership', l.id, l.bullets)}
+          </div>
+        </div>`).join('') + `<button type="button" class="add-row-btn" data-add-item="leadership">+ Add Leadership / Volunteering</button>`;
+    }
+
+    if (secKey === 'languages') {
+      const profs = ['Native / Bilingual', 'Fluent (C2)', 'Professional Working (C1)', 'Intermediate (B1/B2)', 'Conversational'];
+      return state.languages.map((l, i) => `
+        <div class="entry-card">
+          <div class="entry-card-head">
+            <span class="entry-card-title">${esc(l.name || 'Language')}</span>
+            ${renderEntryControls('languages', l.id, i, state.languages.length)}
+          </div>
+          <div class="form-grid">
+            <div class="form-field"><label class="field-label">Language</label><input class="adw-input" data-item="languages" data-id="${l.id}" data-key="name" value="${esc(l.name)}"></div>
+            <div class="form-field">
+              <label class="field-label">Proficiency</label>
+              <select class="adw-select" data-item="languages" data-id="${l.id}" data-key="proficiency">
+                ${profs.map(p => `<option value="${p}" ${l.proficiency === p ? 'selected' : ''}>${p}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+        </div>`).join('') + `<button type="button" class="add-row-btn" data-add-item="languages">+ Add Language</button>`;
+    }
+
+    if (secKey === 'references') {
+      const isReq = state.references.mode === 'upon_request';
+      return `
+        <div class="form-field">
+          <label class="field-label">Display Mode</label>
+          <select class="adw-select" id="ref-mode-select">
+            <option value="upon_request" ${isReq ? 'selected' : ''}>Single-line: "Available upon request"</option>
+            <option value="structured" ${!isReq ? 'selected' : ''}>Structured Reference Cards</option>
+          </select>
+        </div>
+        ${!isReq ? state.references.items.map((r, i) => `
+          <div class="entry-card">
+            <div class="entry-card-head">
+              <span class="entry-card-title">${esc(r.name || 'Reference')}</span>
+              <div class="entry-card-controls">
+                <button type="button" class="mini-btn" data-move-ref="${i}" data-dir="-1" ${i === 0 ? 'disabled' : ''}>&uarr;</button>
+                <button type="button" class="mini-btn" data-move-ref="${i}" data-dir="1" ${i === state.references.items.length - 1 ? 'disabled' : ''}>&darr;</button>
+                <button type="button" class="mini-btn danger" data-del-ref="${r.id}">Delete</button>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field"><label class="field-label">Name</label><input class="adw-input" data-ref="${r.id}" data-key="name" value="${esc(r.name)}"></div>
+              <div class="form-field"><label class="field-label">Role</label><input class="adw-input" data-ref="${r.id}" data-key="role" value="${esc(r.role)}"></div>
+              <div class="form-field"><label class="field-label">Organization</label><input class="adw-input" data-ref="${r.id}" data-key="org" value="${esc(r.org)}"></div>
+              <div class="form-field"><label class="field-label">Email</label><input class="adw-input" data-ref="${r.id}" data-key="email" value="${esc(r.email)}"></div>
+              <div class="form-field full"><label class="field-label">Phone</label><input class="adw-input" data-ref="${r.id}" data-key="phone" value="${esc(r.phone)}"></div>
+            </div>
+          </div>`).join('') + `<button type="button" class="add-row-btn" id="btn-add-ref">+ Add Reference</button>` : ''}
+      `;
+    }
+    return '';
+  }
+
+  /* ========================================================================
+     COVER LETTER EDITOR
+     ======================================================================== */
+  function renderCoverEditor() {
+    const cl = state.coverLetter;
+    const pane = document.getElementById('cover-editor-pane');
+    pane.innerHTML = `
+      <div class="adw-section-card open">
+        <div class="adw-section-header" style="cursor:default;">
+          <div class="sec-title-wrap">
+            <span class="sec-name">Recipient &amp; Letter Details</span>
+            <span class="sec-count-badge">Header synced from Resume</span>
+          </div>
+        </div>
+        <div class="adw-section-body">
+          <div class="form-grid">
+            <div class="form-field"><label class="field-label">Date</label><input class="adw-input" data-cl="date" value="${esc(cl.date)}"></div>
+            <div class="form-field"><label class="field-label">Recipient Name</label><input class="adw-input" data-cl="recipientName" value="${esc(cl.recipientName)}"></div>
+            <div class="form-field"><label class="field-label">Recipient Title / Team</label><input class="adw-input" data-cl="recipientTitle" value="${esc(cl.recipientTitle)}"></div>
+            <div class="form-field"><label class="field-label">Company / Organization</label><input class="adw-input" data-cl="company" value="${esc(cl.company)}"></div>
+            <div class="form-field full"><label class="field-label">Recipient Address (Optional)</label><textarea class="adw-textarea" style="min-height:54px;" data-cl="recipientAddress">${esc(cl.recipientAddress)}</textarea></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="adw-section-card open">
+        <div class="adw-section-header" style="cursor:default;">
+          <div class="sec-title-wrap">
+            <span class="sec-name">Letter Body</span>
+            <span class="sec-count-badge">Same Format &amp; Paper Size</span>
+          </div>
+        </div>
+        <div class="adw-section-body">
+          <div class="form-field"><label class="field-label">Salutation</label><input class="adw-input" data-cl="salutation" value="${esc(cl.salutation)}" placeholder="Dear Hiring Manager,"></div>
+          <div class="form-field"><label class="field-label">Opening Paragraph (Why this role &amp; company)</label><textarea class="adw-textarea" style="min-height:92px;" data-cl="opening">${esc(cl.opening)}</textarea></div>
+          <div class="form-field"><label class="field-label">Body Paragraph (Key achievements &amp; fit)</label><textarea class="adw-textarea" style="min-height:118px;" data-cl="body">${esc(cl.body)}</textarea></div>
+          <div class="form-field"><label class="field-label">Closing Paragraph (Call to action &amp; thanks)</label><textarea class="adw-textarea" style="min-height:76px;" data-cl="closing">${esc(cl.closing)}</textarea></div>
+          <div class="form-field"><label class="field-label">Sign-off</label><input class="adw-input" data-cl="signOff" value="${esc(cl.signOff)}" placeholder="Sincerely,"></div>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ========================================================================
+     EVENT DELEGATION — EDITOR PANE
+     ======================================================================== */
+  function addNewItem(secKey) {
+    const templates = {
+      experience: { id: uid('exp'), title: '', company: '', location: '', startDate: '', endDate: '', present: false, breakBefore: false, bullets: [''] },
+      education: { id: uid('edu'), degree: '', field: '', institution: '', location: '', gradDate: '', showGpa: false, gpa: '', honors: '', coursework: '' },
+      skills: { id: uid('sk'), category: '', items: '' },
+      projects: { id: uid('prj'), name: '', role: '', tech: '', date: '', url: '', breakBefore: false, bullets: [''] },
+      publications: { id: uid('pub'), type: 'Conference Paper', title: '', authors: state.header.fullName || '', boldAuthor: state.header.fullName || '', boldMe: true, venue: '', year: '', details: '', doi: '' },
+      patents: { id: uid('pat'), title: '', number: '', status: 'Pending', date: '', inventors: state.header.fullName || '' },
+      certifications: { id: uid('cert'), name: '', issuer: '', issueDate: '', expDate: '', credential: '' },
+      awards: { id: uid('awd'), title: '', issuer: '', date: '', description: '' },
+      leadership: { id: uid('lead'), role: '', organization: '', location: '', dateRange: '', breakBefore: false, bullets: [''] },
+      languages: { id: uid('lang'), name: '', proficiency: 'Professional Working (C1)' }
+    };
+    if (templates[secKey]) {
+      state[secKey].push(templates[secKey]);
+      state.enabled[secKey] = true;
+      state.openSections[secKey] = true;
+      pushHistory(true);
+      renderEditor();
+      renderResumeSheet();
+    }
+  }
+
+  const editorPane = document.getElementById('editor-pane');
+
+  editorPane.addEventListener('click', (e) => {
+    if (e.target.id === 'btn-open-custom-sec') {
+      document.getElementById('custom-sec-name-input').value = '';
+      document.getElementById('custom-sec-modal').classList.add('open');
+      setTimeout(() => document.getElementById('custom-sec-name-input').focus(), 40);
+      return;
+    }
+
+    if (e.target.closest('[data-stop-prop]')) {
+      const mv = e.target.closest('[data-move-sec]');
+      if (mv) {
+        const key = mv.dataset.moveSec;
+        const dir = parseInt(mv.dataset.dir, 10);
+        const idx = state.sectionOrder.indexOf(key);
+        const target = idx + dir;
+        if (idx >= 0 && target >= 0 && target < state.sectionOrder.length) {
+          [state.sectionOrder[idx], state.sectionOrder[target]] = [state.sectionOrder[target], state.sectionOrder[idx]];
+          pushHistory(true);
+          renderEditor();
+          renderResumeSheet();
+        }
+        return;
+      }
+      const sb = e.target.closest('[data-sec-break]');
+      if (sb) {
+        const key = sb.dataset.secBreak;
+        state.breakBefore[key] = !state.breakBefore[key];
+        pushHistory(true);
+        renderEditor();
+        renderResumeSheet();
+        showToast(state.breakBefore[key] ? `${getSectionTitle(key)} pushed to new page` : 'Page break removed');
+        return;
+      }
+      return;
+    }
+
+    const toggleHeader = e.target.closest('[data-toggle-open]');
+    if (toggleHeader) {
+      const sec = toggleHeader.dataset.toggleOpen;
+      state.openSections[sec] = !state.openSections[sec];
+      toggleHeader.closest('.adw-section-card').classList.toggle('open', state.openSections[sec]);
+      return;
+    }
+
+    const addBtn = e.target.closest('[data-add-item]');
+    if (addBtn) { addNewItem(addBtn.dataset.addItem); return; }
+
+    const delBtn = e.target.closest('[data-del-item]');
+    if (delBtn) {
+      const sec = delBtn.dataset.delItem;
+      state[sec] = state[sec].filter(x => x.id !== delBtn.dataset.id);
+      pushHistory(true);
+      renderEditor();
+      renderResumeSheet();
+      return;
+    }
+
+    const ebBtn = e.target.closest('[data-entry-break]');
+    if (ebBtn) {
+      const entry = state[ebBtn.dataset.entryBreak].find(x => x.id === ebBtn.dataset.id);
+      if (entry) {
+        entry.breakBefore = !entry.breakBefore;
+        pushHistory(true);
+        renderEditor();
+        renderResumeSheet();
+        showToast(entry.breakBefore ? 'Entry pushed to new page' : 'Entry page break removed');
+      }
+      return;
+    }
+
+    const mvItem = e.target.closest('[data-move-item]');
+    if (mvItem) {
+      const sec = mvItem.dataset.moveItem;
+      const idx = parseInt(mvItem.dataset.idx, 10);
+      const dir = parseInt(mvItem.dataset.dir, 10);
+      const t = idx + dir;
+      if (t >= 0 && t < state[sec].length) {
+        [state[sec][idx], state[sec][t]] = [state[sec][t], state[sec][idx]];
+        pushHistory(true);
+        renderEditor();
+        renderResumeSheet();
+      }
+      return;
+    }
+
+    const addBul = e.target.closest('[data-add-bullet]');
+    if (addBul) {
+      const entry = state[addBul.dataset.addBullet].find(x => x.id === addBul.dataset.id);
+      if (entry) { entry.bullets.push(''); pushHistory(true); renderEditor(); renderResumeSheet(); }
+      return;
+    }
+
+    const delBul = e.target.closest('[data-del-bullet]');
+    if (delBul) {
+      const entry = state[delBul.dataset.delBullet].find(x => x.id === delBul.dataset.id);
+      if (entry) {
+        entry.bullets.splice(parseInt(delBul.dataset.bidx, 10), 1);
+        pushHistory(true);
+        renderEditor();
+        renderResumeSheet();
+      }
+      return;
+    }
+
+    if (e.target.id === 'btn-add-ref') {
+      state.references.items.push({ id: uid('ref'), name: '', role: '', org: '', email: '', phone: '' });
+      pushHistory(true);
+      renderEditor();
+      renderResumeSheet();
+      return;
+    }
+
+    const mvRef = e.target.closest('[data-move-ref]');
+    if (mvRef) {
+      const idx = parseInt(mvRef.dataset.moveRef, 10);
+      const t = idx + parseInt(mvRef.dataset.dir, 10);
+      if (t >= 0 && t < state.references.items.length) {
+        [state.references.items[idx], state.references.items[t]] = [state.references.items[t], state.references.items[idx]];
+        pushHistory(true);
+        renderEditor();
+        renderResumeSheet();
+      }
+      return;
+    }
+
+    const delRef = e.target.closest('[data-del-ref]');
+    if (delRef) {
+      state.references.items = state.references.items.filter(r => r.id !== delRef.dataset.delRef);
+      pushHistory(true);
+      renderEditor();
+      renderResumeSheet();
+      return;
+    }
+
+    /* Custom section buttons */
+    const delCustomSec = e.target.closest('[data-del-custom-sec]');
+    if (delCustomSec) {
+      const k = delCustomSec.dataset.delCustomSec;
+      delete state.customSections[k];
+      delete state.enabled[k];
+      delete state.openSections[k];
+      delete state.breakBefore[k];
+      state.sectionOrder = state.sectionOrder.filter(x => x !== k);
+      pushHistory(true);
+      renderEditor();
+      renderResumeSheet();
+      showToast('Custom section removed');
+      return;
+    }
+
+    const addCustomItem = e.target.closest('[data-add-custom-item]');
+    if (addCustomItem) {
+      const cs = state.customSections[addCustomItem.dataset.addCustomItem];
+      if (!cs) return;
+      if (cs.type === 'keyval') cs.items.push({ id: uid('ci'), label: '', value: '' });
+      else if (cs.type === 'compact') cs.items.push({ id: uid('ci'), title: '', detail: '', date: '' });
+      else cs.items.push({ id: uid('ci'), title: '', subtitle: '', date: '', location: '', breakBefore: false, bullets: [''] });
+      pushHistory(true);
+      renderEditor();
+      renderResumeSheet();
+      return;
+    }
+
+    const delCustomItem = e.target.closest('[data-del-custom-item]');
+    if (delCustomItem) {
+      const cs = state.customSections[delCustomItem.dataset.delCustomItem];
+      if (cs) {
+        cs.items = cs.items.filter(x => x.id !== delCustomItem.dataset.id);
+        pushHistory(true);
+        renderEditor();
+        renderResumeSheet();
+      }
+      return;
+    }
+
+    const mvCustom = e.target.closest('[data-move-custom]');
+    if (mvCustom) {
+      const cs = state.customSections[mvCustom.dataset.moveCustom];
+      if (cs) {
+        const idx = parseInt(mvCustom.dataset.idx, 10);
+        const t = idx + parseInt(mvCustom.dataset.dir, 10);
+        if (t >= 0 && t < cs.items.length) {
+          [cs.items[idx], cs.items[t]] = [cs.items[t], cs.items[idx]];
+          pushHistory(true);
+          renderEditor();
+          renderResumeSheet();
+        }
+      }
+      return;
+    }
+
+    const cbBreak = e.target.closest('[data-custom-break]');
+    if (cbBreak) {
+      const cs = state.customSections[cbBreak.dataset.customBreak];
+      const it = cs?.items.find(x => x.id === cbBreak.dataset.id);
+      if (it) {
+        it.breakBefore = !it.breakBefore;
+        pushHistory(true);
+        renderEditor();
+        renderResumeSheet();
+      }
+      return;
+    }
+
+    const addCustomBul = e.target.closest('[data-add-custom-bullet]');
+    if (addCustomBul) {
+      const cs = state.customSections[addCustomBul.dataset.addCustomBullet];
+      const it = cs?.items.find(x => x.id === addCustomBul.dataset.id);
+      if (it) { it.bullets.push(''); pushHistory(true); renderEditor(); renderResumeSheet(); }
+      return;
+    }
+
+    const delCustomBul = e.target.closest('[data-del-custom-bullet]');
+    if (delCustomBul) {
+      const cs = state.customSections[delCustomBul.dataset.delCustomBullet];
+      const it = cs?.items.find(x => x.id === delCustomBul.dataset.id);
+      if (it) {
+        it.bullets.splice(parseInt(delCustomBul.dataset.bidx, 10), 1);
+        pushHistory(true);
+        renderEditor();
+        renderResumeSheet();
+      }
+    }
+  });
+
+  function updateLiveCardTitle(inputEl) {
+    const cardTitle = inputEl.closest('.entry-card')?.querySelector('.entry-card-title');
+    if (!cardTitle) return;
+    const sec = inputEl.dataset.item;
+    const id = inputEl.dataset.id;
+    const entry = state[sec]?.find(x => x.id === id);
+    if (!entry) return;
+    if (sec === 'experience') cardTitle.textContent = `${entry.title || 'New Role'}${entry.company ? ' @ ' + entry.company : ''}`;
+    else if (sec === 'education') cardTitle.textContent = `${entry.degree || 'Degree'}${entry.institution ? ' — ' + entry.institution : ''}`;
+    else if (sec === 'skills') cardTitle.textContent = entry.category || 'Skill Category';
+    else if (sec === 'projects') cardTitle.textContent = entry.name || 'New Project';
+    else if (sec === 'publications') cardTitle.textContent = entry.title || 'Publication';
+    else if (sec === 'patents') cardTitle.textContent = entry.title || 'Patent';
+    else if (sec === 'certifications') cardTitle.textContent = entry.name || 'Certification';
+    else if (sec === 'awards') cardTitle.textContent = entry.title || 'Award';
+    else if (sec === 'leadership') cardTitle.textContent = `${entry.role || 'Role'}${entry.organization ? ' @ ' + entry.organization : ''}`;
+    else if (sec === 'languages') cardTitle.textContent = entry.name || 'Language';
+  }
+
+  editorPane.addEventListener('input', (e) => {
+    const t = e.target;
+    if (t.dataset.secTitle) {
+      const k = t.dataset.secTitle;
+      if (state.customSections[k]) {
+        state.customSections[k].title = t.value;
+        const nameEl = t.closest('.adw-section-card')?.querySelector('.sec-name');
+        if (nameEl) nameEl.textContent = t.value || 'Custom Section';
+      } else {
+        state.sectionTitles[k] = t.value;
+      }
+      pushHistory(false);
+      renderResumeSheet();
+      return;
+    }
+
+    if (t.dataset.bind) {
+      const [root, key] = t.dataset.bind.split('.');
+      if (key) state[root][key] = t.value;
+      else state[root] = t.value;
+      if (root === 'summary') {
+        const lbl = t.closest('.form-field').querySelector('.field-label span:last-child');
+        if (lbl) lbl.textContent = `${wordCount(t.value)} words / ${t.value.length} chars (rec: 40–75 words)`;
+      }
+      pushHistory(false);
+      renderResumeSheet();
+      if (root === 'header') renderCoverSheet();
+      return;
+    }
+
+    if (t.dataset.item) {
+      const entry = state[t.dataset.item].find(x => x.id === t.dataset.id);
+      if (entry) {
+        entry[t.dataset.key] = t.value;
+        updateLiveCardTitle(t);
+        pushHistory(false);
+        renderResumeSheet();
+      }
+      return;
+    }
+
+    if (t.dataset.bullet) {
+      const entry = state[t.dataset.bullet].find(x => x.id === t.dataset.id);
+      if (entry) {
+        entry.bullets[parseInt(t.dataset.bidx, 10)] = t.value;
+        const hintEl = t.closest('.bullet-input-col')?.querySelector('.ats-hint');
+        if (hintEl) {
+          const h = analyzeBullet(t.value);
+          hintEl.className = `ats-hint ${h.status}`;
+          hintEl.textContent = h.msg;
+        }
+        pushHistory(false);
+        renderResumeSheet();
+      }
+      return;
+    }
+
+    if (t.dataset.ref) {
+      const r = state.references.items.find(x => x.id === t.dataset.ref);
+      if (r) {
+        r[t.dataset.key] = t.value;
+        if (t.dataset.key === 'name') {
+          const ct = t.closest('.entry-card')?.querySelector('.entry-card-title');
+          if (ct) ct.textContent = t.value || 'Reference';
+        }
+        pushHistory(false);
+        renderResumeSheet();
+      }
+      return;
+    }
+
+    if (t.dataset.customText) {
+      state.customSections[t.dataset.customText].text = t.value;
+      pushHistory(false);
+      renderResumeSheet();
+      return;
+    }
+
+    if (t.dataset.customItem) {
+      const cs = state.customSections[t.dataset.customItem];
+      const it = cs?.items.find(x => x.id === t.dataset.id);
+      if (it) {
+        it[t.dataset.key] = t.value;
+        if (t.dataset.key === 'title' || t.dataset.key === 'label') {
+          const ct = t.closest('.entry-card')?.querySelector('.entry-card-title');
+          if (ct) ct.textContent = t.value || 'Item';
+        }
+        pushHistory(false);
+        renderResumeSheet();
+      }
+      return;
+    }
+
+    if (t.dataset.customBullet) {
+      const cs = state.customSections[t.dataset.customBullet];
+      const it = cs?.items.find(x => x.id === t.dataset.id);
+      if (it) {
+        it.bullets[parseInt(t.dataset.bidx, 10)] = t.value;
+        pushHistory(false);
+        renderResumeSheet();
+      }
+    }
+  });
+
+  editorPane.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.dataset.toggleSec) {
+      const sec = t.dataset.toggleSec;
+      state.enabled[sec] = t.checked;
+      t.closest('.adw-section-card').classList.toggle('is-disabled', !t.checked);
+      pushHistory(true);
+      renderResumeSheet();
+      return;
+    }
+    if (t.dataset.bindBool) {
+      const [root, key] = t.dataset.bindBool.split('.');
+      state[root][key] = t.checked;
+      pushHistory(true);
+      renderResumeSheet();
+      renderCoverSheet();
+      if (key === 'clickableLinks') {
+        showToast(t.checked ? 'PDF links enabled (clickable)' : 'PDF links disabled (plain text)');
+      }
+      return;
+    }
+    if (t.dataset.itemBool) {
+      const entry = state[t.dataset.itemBool].find(x => x.id === t.dataset.id);
+      if (entry) {
+        entry[t.dataset.key] = t.checked;
+        pushHistory(true);
+        if (t.dataset.key === 'present') renderEditor();
+        renderResumeSheet();
+      }
+      return;
+    }
+    if (t.dataset.item && t.tagName === 'SELECT') {
+      const entry = state[t.dataset.item].find(x => x.id === t.dataset.id);
+      if (entry) { entry[t.dataset.key] = t.value; pushHistory(true); renderResumeSheet(); }
+      return;
+    }
+    if (t.id === 'ref-mode-select') {
+      state.references.mode = t.value;
+      pushHistory(true);
+      renderEditor();
+      renderResumeSheet();
+    }
+  });
+
+  /* Drag-and-Drop Section Reordering */
+  editorPane.addEventListener('dragstart', (e) => {
+    const handle = e.target.closest('[data-drag-handle]');
+    if (!handle) { e.preventDefault(); return; }
+    dragSourceKey = handle.dataset.dragHandle;
+    const card = handle.closest('.adw-section-card');
+    if (card) card.classList.add('is-dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    try { e.dataTransfer.setData('text/plain', dragSourceKey); } catch {}
+  });
+
+  editorPane.addEventListener('dragover', (e) => {
+    if (!dragSourceKey) return;
+    const targetCard = e.target.closest('[data-draggable-sec]');
+    if (!targetCard) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    const rect = targetCard.getBoundingClientRect();
+    const isTop = (e.clientY - rect.top) < rect.height / 2;
+    editorPane.querySelectorAll('.drag-over-top, .drag-over-bottom').forEach(el => {
+      el.classList.remove('drag-over-top', 'drag-over-bottom');
+    });
+    if (targetCard.dataset.draggableSec !== dragSourceKey) {
+      targetCard.classList.add(isTop ? 'drag-over-top' : 'drag-over-bottom');
+    }
+  });
+
+  editorPane.addEventListener('dragleave', (e) => {
+    const targetCard = e.target.closest('[data-draggable-sec]');
+    if (targetCard) targetCard.classList.remove('drag-over-top', 'drag-over-bottom');
+  });
+
+  editorPane.addEventListener('drop', (e) => {
+    if (!dragSourceKey) return;
+    const targetCard = e.target.closest('[data-draggable-sec]');
+    editorPane.querySelectorAll('.drag-over-top, .drag-over-bottom, .is-dragging').forEach(el => {
+      el.classList.remove('drag-over-top', 'drag-over-bottom', 'is-dragging');
+    });
+    if (!targetCard) { dragSourceKey = null; return; }
+    e.preventDefault();
+    const targetKey = targetCard.dataset.draggableSec;
+    if (targetKey && targetKey !== dragSourceKey) {
+      const rect = targetCard.getBoundingClientRect();
+      const insertBefore = (e.clientY - rect.top) < rect.height / 2;
+      const fromIdx = state.sectionOrder.indexOf(dragSourceKey);
+      if (fromIdx >= 0) {
+        state.sectionOrder.splice(fromIdx, 1);
+        let toIdx = state.sectionOrder.indexOf(targetKey);
+        if (!insertBefore) toIdx += 1;
+        state.sectionOrder.splice(toIdx, 0, dragSourceKey);
+        pushHistory(true);
+        renderEditor();
+        renderResumeSheet();
+        showToast('Reordered section');
+      }
+    }
+    dragSourceKey = null;
+  });
+
+  editorPane.addEventListener('dragend', () => {
+    dragSourceKey = null;
+    editorPane.querySelectorAll('.drag-over-top, .drag-over-bottom, .is-dragging').forEach(el => {
+      el.classList.remove('drag-over-top', 'drag-over-bottom', 'is-dragging');
+    });
+  });
+
+  /* Cover Letter Editor Events */
+  document.getElementById('cover-editor-pane').addEventListener('input', (e) => {
+    const key = e.target.dataset.cl;
+    if (!key) return;
+    state.coverLetter[key] = e.target.value;
+    pushHistory(false);
+    renderCoverSheet();
+  });
+
+  /* ========================================================================
+     GLOBAL CONTROLS, MODALS & PDF EXPORT
+     ======================================================================== */
+  function syncSettingsUI() {
+    document.documentElement.setAttribute('data-theme', state.settings.theme);
+    const isDark = state.settings.theme === 'dark';
+    document.getElementById('theme-icon-sun').style.display = isDark ? '' : 'none';
+    document.getElementById('theme-icon-moon').style.display = isDark ? 'none' : '';
+    document.querySelectorAll('#tpl-switcher .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.tpl === state.settings.template));
+    document.querySelectorAll('#paper-switcher .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.paper === state.settings.paperSize));
+    document.querySelectorAll('#zoom-switcher .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.zoom === state.settings.zoom));
+    document.getElementById('pg-sel-paper').value = state.settings.paperSize;
+    document.getElementById('sel-density').value = state.settings.density;
+    document.getElementById('pg-sel-density').value = state.settings.density;
+    document.getElementById('pg-sel-margin').value = state.settings.margin;
+    const keepOn = state.settings.keepSectionsTogether !== false;
+    document.getElementById('chk-keep-sections').checked = keepOn;
+    document.getElementById('pg-chk-keep-sections').checked = keepOn;
+    const showPn = !!state.settings.showPageNumbers;
+    const pnAlign = state.settings.pageNumberAlign || 'center';
+    document.getElementById('chk-page-numbers').checked = showPn;
+    document.getElementById('pg-chk-page-numbers').checked = showPn;
+    document.getElementById('sel-page-num-align').value = pnAlign;
+    document.getElementById('pg-sel-page-num-align').value = pnAlign;
+    document.getElementById('sel-page-num-align').style.display = showPn ? '' : 'none';
+    document.getElementById('pg-sel-page-num-align').disabled = !showPn;
+    document.getElementById('jd-textarea').value = state.jdText || '';
+    updatePrintStyle();
+  }
+
+  document.querySelectorAll('.view-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeWorkspace = btn.dataset.ws;
+      document.querySelectorAll('.view-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.workspace').forEach(w => w.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(activeWorkspace).classList.add('active');
+      if (activeWorkspace === 'ws-editor') { renderResumeSheet(); }
+      else if (activeWorkspace === 'ws-cover') { renderCoverSheet(); }
+      else updateAuditsAndMetrics();
+    });
+  });
+
+  /* Mobile Pane Toggle */
+  document.getElementById('mob-btn-edit').addEventListener('click', () => {
+    document.getElementById('ws-editor').classList.remove('mobile-show-preview');
+    document.getElementById('ws-cover').classList.remove('mobile-show-preview');
+    document.getElementById('mob-btn-edit').classList.add('active');
+    document.getElementById('mob-btn-prev').classList.remove('active');
+  });
+  document.getElementById('mob-btn-prev').addEventListener('click', () => {
+    document.getElementById('ws-editor').classList.add('mobile-show-preview');
+    document.getElementById('ws-cover').classList.add('mobile-show-preview');
+    document.getElementById('mob-btn-prev').classList.add('active');
+    document.getElementById('mob-btn-edit').classList.remove('active');
+    applyZoom();
+  });
+
+  document.getElementById('tpl-switcher').addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    state.settings.template = btn.dataset.tpl;
+    if (btn.dataset.tpl === 'academic' && !state.enabled.publications) {
+      state.enabled.publications = true;
+      state.enabled.patents = true;
+      renderEditor();
+      showToast('Academic CV active — enabled Publications & Patents');
+    }
+    syncSettingsUI();
+    renderResumeSheet();
+    renderCoverSheet();
+  });
+
+  document.getElementById('paper-switcher').addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    state.settings.paperSize = btn.dataset.paper;
+    syncSettingsUI();
+    renderResumeSheet();
+    renderCoverSheet();
+    showToast(`Paper size set to ${state.settings.paperSize === 'letter' ? 'US Letter' : 'A4'}`);
+  });
+
+  document.getElementById('pg-sel-paper').addEventListener('change', (e) => {
+    state.settings.paperSize = e.target.value;
+    syncSettingsUI();
+    renderResumeSheet();
+    renderCoverSheet();
+  });
+
+  document.getElementById('zoom-switcher').addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    state.settings.zoom = btn.dataset.zoom;
+    syncSettingsUI();
+    applyZoom();
+  });
+
+  ['sel-density', 'pg-sel-density'].forEach(id => {
+    document.getElementById(id).addEventListener('change', (e) => {
+      state.settings.density = e.target.value;
+      syncSettingsUI();
+      renderResumeSheet();
+      renderCoverSheet();
+    });
+  });
+
+  document.getElementById('pg-sel-margin').addEventListener('change', (e) => {
+    state.settings.margin = e.target.value;
+    updatePrintStyle();
+    renderResumeSheet();
+    renderCoverSheet();
+    showToast(`Print margin set to ${e.target.value}`);
+  });
+
+  ['chk-keep-sections', 'pg-chk-keep-sections'].forEach(id => {
+    document.getElementById(id).addEventListener('change', (e) => {
+      state.settings.keepSectionsTogether = e.target.checked;
+      syncSettingsUI();
+      pushHistory(true);
+      renderResumeSheet();
+      showToast(e.target.checked ? 'Keeping whole sections together on a page' : 'Sections can now split cleanly across pages');
+    });
+  });
+
+  ['chk-page-numbers', 'pg-chk-page-numbers'].forEach(id => {
+    document.getElementById(id).addEventListener('change', (e) => {
+      state.settings.showPageNumbers = e.target.checked;
+      syncSettingsUI();
+      pushHistory(true);
+      renderResumeSheet();
+      renderCoverSheet();
+      showToast(e.target.checked ? 'Page number footer enabled' : 'Page number footer hidden');
+    });
+  });
+
+  ['sel-page-num-align', 'pg-sel-page-num-align'].forEach(id => {
+    document.getElementById(id).addEventListener('change', (e) => {
+      state.settings.pageNumberAlign = e.target.value;
+      syncSettingsUI();
+      pushHistory(true);
+      renderResumeSheet();
+      renderCoverSheet();
+    });
+  });
+
+  document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+    state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
+    syncSettingsUI();
+  });
+
+  /* Vector PDF Export (Smart auto-filename & Cover Letter vs Resume routing) */
+  function exportPdf(mode) {
+    const isCover = mode === 'cover' || (mode !== 'resume' && activeWorkspace === 'ws-cover');
+    updatePrintStyle();
+    const safeName = (state.header.fullName || 'Candidate').trim().replace(/[^a-zA-Z0-9]+/g, '_');
+    const origTitle = document.title;
+    document.title = isCover ? `${safeName}_Cover_Letter` : `${safeName}_Resume`;
+    if (isCover) document.body.classList.add('printing-cover-letter');
+    else document.body.classList.remove('printing-cover-letter');
+
+    const cleanup = () => {
+      document.title = origTitle;
+      document.body.classList.remove('printing-cover-letter');
+      window.removeEventListener('afterprint', cleanup);
+    };
+    window.addEventListener('afterprint', cleanup);
+    window.print();
+    setTimeout(cleanup, 1200);
+  }
+
+  document.getElementById('btn-quick-print').addEventListener('click', () => exportPdf('auto'));
+  document.getElementById('btn-print-main').addEventListener('click', () => exportPdf('resume'));
+  document.getElementById('btn-print-cover-main').addEventListener('click', () => exportPdf('cover'));
+
+  /* Reset / Start Blank */
+  const resetModal = document.getElementById('reset-modal');
+  const openReset = () => resetModal.classList.add('open');
+  document.getElementById('btn-reset-open').addEventListener('click', openReset);
+  document.getElementById('btn-start-blank').addEventListener('click', () => {
+    if (!isDirty) {
+      const keepTheme = state.settings.theme;
+      const keepPaper = state.settings.paperSize;
+      state = getBlankState();
+      state.settings.theme = keepTheme;
+      state.settings.paperSize = keepPaper;
+      isDirty = false;
+      history = [JSON.stringify(state)];
+      historyIdx = 0;
+      syncSettingsUI();
+      renderEditor();
+      renderCoverEditor();
+      renderResumeSheet();
+      renderCoverSheet();
+      updateUndoRedoButtons();
+      showToast('Started with a blank document');
+    } else {
+      openReset();
+    }
+  });
+  document.getElementById('btn-reset-cancel').addEventListener('click', () => resetModal.classList.remove('open'));
+  resetModal.addEventListener('click', (e) => { if (e.target === resetModal) resetModal.classList.remove('open'); });
+  document.getElementById('btn-reset-confirm').addEventListener('click', () => {
+    const keepTheme = state.settings.theme;
+    const keepPaper = state.settings.paperSize;
+    state = getBlankState();
+    state.settings.theme = keepTheme;
+    state.settings.paperSize = keepPaper;
+    isDirty = false;
+    history = [JSON.stringify(state)];
+    historyIdx = 0;
+    resetModal.classList.remove('open');
+    syncSettingsUI();
+    renderEditor();
+    renderCoverEditor();
+    renderResumeSheet();
+    renderCoverSheet();
+    updateUndoRedoButtons();
+    showToast('Cleared all fields from RAM');
+  });
+
+  /* Add Custom Section Modal */
+  const customModal = document.getElementById('custom-sec-modal');
+  document.getElementById('btn-custom-sec-cancel').addEventListener('click', () => customModal.classList.remove('open'));
+  customModal.addEventListener('click', (e) => { if (e.target === customModal) customModal.classList.remove('open'); });
+  document.getElementById('btn-custom-sec-create').addEventListener('click', () => {
+    const name = document.getElementById('custom-sec-name-input').value.trim();
+    const type = document.getElementById('custom-sec-type-select').value;
+    if (!name) {
+      document.getElementById('custom-sec-name-input').focus();
+      return;
+    }
+    const key = uid('custom');
+    const items = type === 'keyval'
+      ? [{ id: uid('ci'), label: '', value: '' }]
+      : type === 'compact'
+        ? [{ id: uid('ci'), title: '', detail: '', date: '' }]
+        : type === 'entries'
+          ? [{ id: uid('ci'), title: '', subtitle: '', date: '', location: '', breakBefore: false, bullets: [''] }]
+          : [];
+    state.customSections[key] = { title: name, type, text: '', items };
+    state.sectionOrder.push(key);
+    state.enabled[key] = true;
+    state.openSections[key] = true;
+    customModal.classList.remove('open');
+    pushHistory(true);
+    renderEditor();
+    renderResumeSheet();
+    showToast(`Added custom section "${name}"`);
+    editorPane.scrollTop = editorPane.scrollHeight;
+  });
+
+  /* JD Keyword Matcher & Plain-Text Copy */
+  document.getElementById('jd-textarea').addEventListener('input', (e) => {
+    state.jdText = e.target.value;
+    runKeywordMatch(extractPlainText());
+  });
+
+  document.getElementById('btn-sample-jd').addEventListener('click', () => {
+    state.jdText = 'We are seeking a Senior Platform Engineer to build reliable Kubernetes control planes, Go and Rust microservices, and scalable observability pipelines. Required: Go, Kubernetes, Terraform, PostgreSQL, OpenTelemetry, gRPC, Docker, Linux, and multi-region tail-latency optimization.';
+    document.getElementById('jd-textarea').value = state.jdText;
+    runKeywordMatch(extractPlainText());
+  });
+
+  document.getElementById('btn-clear-jd').addEventListener('click', () => {
+    state.jdText = '';
+    document.getElementById('jd-textarea').value = '';
+    runKeywordMatch(extractPlainText());
+  });
+
+  document.getElementById('btn-copy-plaintext').addEventListener('click', () => {
+    const text = extractPlainText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast('Copied plain-text ATS output')).catch(() => fallbackCopy(text));
+    } else fallbackCopy(text);
+  });
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('Copied plain-text ATS output'); }
+    catch { showToast('Copy failed — select text manually'); }
+    document.body.removeChild(ta);
+  }
+
+  window.addEventListener('resize', () => {
+    if (state.settings.zoom === 'fit') applyZoom();
+  });
+
+  /* Initial Boot */
+  syncSettingsUI();
+  renderEditor();
+  renderCoverEditor();
+  renderResumeSheet();
+  renderCoverSheet();
+  updateUndoRedoButtons();
+})();
+</script>
+</body>
+</html>
