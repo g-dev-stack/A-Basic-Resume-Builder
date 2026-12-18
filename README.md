@@ -1,5 +1,5 @@
 <div align="center">
-<!-- Warm Minimalist Header matching A Basic Resume Builder UI -->
+<!-- Google Material 3 Header matching A Basic Resume Builder UI -->
 <br>
 <h1>
   <img src="./assets/logo-header.svg" alt="A Basic Resume Builder" height="64">
@@ -7,16 +7,16 @@
 <p>
   <strong>Fast, private, ATS-safe resume, CV &amp; cover letter builder right in your browser, with no uploads, no accounts, no paywalls, and no ads.</strong>
 </p>
-<!-- Aesthetic Status Badges matching the app's pill tags -->
+<!-- Material 3 Pill Status Badges -->
 <p>
-  <img src="https://img.shields.io/badge/100%25_Offline-CSP_Locked-d9e8dc?style=for-the-badge&labelColor=e8f2ea&color=2d5a3c" alt="100% Offline CSP Locked">
-  <img src="https://img.shields.io/badge/Zero_Telemetry-No_Accounts-f0e4f2?style=for-the-badge&labelColor=f7f0f8&color=6f4775" alt="Zero Telemetry">
-  <img src="https://img.shields.io/badge/Single_HTML-Vector_PDF-eceae4?style=for-the-badge&labelColor=f5f4f0&color=4a4843" alt="Single HTML File">
+  <img src="./assets/badge-local.svg" alt="100% Offline: CSP Locked" height="32">
+  <img src="./assets/badge-telemetry.svg" alt="Zero Telemetry: No Accounts" height="32">
+  <img src="./assets/badge-offline.svg" alt="Single HTML: Vector PDF" height="32">
 </p>
 <br>
-<!-- Primary Action Button matching A Basic Resume Builder's plum accent CTA -->
+<!-- Primary Action Button (Material 3 Pill) -->
 <a href="./A_Basic_Resume_Builder.html">
-  <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_A_Basic_Resume_Builder-9e6ca5?style=for-the-badge&logoColor=white" alt="Download A Basic Resume Builder" height="42">
+  <img src="./assets/btn-download.svg" alt="Download A Basic Resume Builder" height="44">
 </a>
 <p>
   <sub><em>(If clicking opens the code view on GitHub, click the <strong>Download raw file</strong> button on the right side to save it.)</em></sub>
@@ -86,7 +86,7 @@ There is nothing to install and no sign-up required. Everything runs inside your
 </table>
 
 * **Three ATS-Safe Formats:** Switch instantaneously between **Classic ATS**, **Modern Executive**, and **Academic CV** (with Publications &amp; Patents enabled automatically).
-* **Light &amp; Dark Themes:** Warm daylight interface and obsidian dark mode with a static ambient background designed for smooth, low-CPU performance.
+* **Light &amp; Dark Themes:** Clean Material 3 light and dark tonal themes designed for smooth, low-CPU performance.
 
 ---
 
